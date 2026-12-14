@@ -1,4 +1,5 @@
-// نشاط تمهيدي تفاعلي للدرس الأول: الآحاد والعشرات.
+// نشاط تفاعلي للدرس الأول: الآحاد والعشرات، مع حفظ المحاولة في Firestore.
+const lessonId = "place-value-ones-tens";
 const questions = [
   {
     title: "كيف نكوّن عشرة؟",
@@ -38,9 +39,11 @@ const feedback = document.getElementById("lesson-feedback");
 const count = document.getElementById("lesson-question-count");
 const nextButton = document.getElementById("lesson-next-button");
 const retryButton = document.getElementById("lesson-retry-button");
+const saveStatus = document.getElementById("lesson-save-status");
 
 let current = 0;
 let answeredCorrectly = false;
+let answers = [];
 
 function renderQuestion() {
   const question = questions[current];
@@ -64,6 +67,7 @@ function renderQuestion() {
       if (answeredCorrectly) return;
       if (index === question.correct) {
         answeredCorrectly = true;
+        answers[current] = index;
         feedback.textContent = question.explain;
         feedback.classList.add("correct");
         nextButton.disabled = false;
@@ -83,15 +87,33 @@ function renderQuestion() {
 
 function startLesson() {
   current = 0;
+  answers = [];
+  if (saveStatus) saveStatus.textContent = "";
   launch.hidden = true;
   finished.hidden = true;
   activity.hidden = false;
   renderQuestion();
 }
 
+async function saveAttempt() {
+  if (!saveStatus) return;
+  saveStatus.textContent = "جارٍ حفظ إنجازك...";
+  if (typeof window.saveJumanaLessonAttempt !== "function") {
+    saveStatus.textContent = "لم يكتمل اتصال الحفظ. أعيدي تحميل الصفحة وحاولي مرة أخرى.";
+    return;
+  }
+  try {
+    await window.saveJumanaLessonAttempt({ lessonId, answers });
+    saveStatus.textContent = "تم حفظ إجاباتك بنجاح! 🌟";
+  } catch (error) {
+    console.error("Saving lesson attempt failed:", error);
+    saveStatus.textContent = "لم نتمكن من حفظ المحاولة. تحققي من اتصال الإنترنت والصلاحيات ثم أعيدي النشاط.";
+  }
+}
+
 startButton?.addEventListener("click", startLesson);
 retryButton?.addEventListener("click", startLesson);
-nextButton?.addEventListener("click", () => {
+nextButton?.addEventListener("click", async () => {
   if (!answeredCorrectly) return;
   if (current < questions.length - 1) {
     current += 1;
@@ -99,5 +121,6 @@ nextButton?.addEventListener("click", () => {
   } else {
     activity.hidden = true;
     finished.hidden = false;
+    await saveAttempt();
   }
 });
