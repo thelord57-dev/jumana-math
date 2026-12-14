@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff6fa">
   <title>أكاديمية جمانة للرياضيات</title>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <main class="page">
@@ -105,13 +105,15 @@
         <button id="start-lesson-button" class="lesson-primary" type="button">ابدئي المغامرة</button>
       </section>
       <section id="lesson-activity" class="panel lesson-activity" hidden aria-live="polite">
-        <div class="lesson-question-top"><span class="coming-soon">مغامرة الآحاد والعشرات</span><span id="lesson-question-count">السؤال 1 من 3</span></div>
-        <h2 id="lesson-question-title">كم عشرة لدينا؟</h2>
+        <div class="lesson-question-top"><span class="coming-soon">مغامرة الآحاد والعشرات</span><span id="lesson-question-count">المحطة 1 من 5</span></div>
+        <div class="stage-heading"><strong id="lesson-stage-name">بوابة مدينة الأعداد</strong><span id="lesson-stage-time">الوقت المقترح: 3 دقائق</span></div>
+        <div class="stage-progress"><span id="lesson-stage-progress"></span></div>
+        <h2 id="lesson-question-title">بوابة مدينة الأعداد</h2>
         <p id="lesson-question-prompt" class="lesson-intro"></p>
         <div id="lesson-visual" class="lesson-visual" aria-hidden="true"></div>
         <div id="lesson-options" class="lesson-options"></div>
         <p id="lesson-feedback" class="lesson-feedback" role="status"></p>
-        <button id="lesson-next-button" class="lesson-primary" type="button" disabled>السؤال التالي</button>
+        <button id="lesson-next-button" class="lesson-primary" type="button" disabled>متابعة</button>
       </section>
       <section id="lesson-finished" class="panel lesson-finished" hidden>
         <div class="finish-flower">🌟</div>
@@ -141,6 +143,6 @@
     </footer>
   </main>
   <script type="module" src="app.js?v=13"></script>
-  <script type="module" src="lesson.js?v=2"></script>
+  <script type="module" src="lesson.js?v=3"></script>
 </body>
 </html>
