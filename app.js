@@ -157,9 +157,15 @@ if (!isConfigured) {
       }
 
       try {
-        // أولًا: نتحقق من مستند ولي الأمر؛ هذا المسار مسموح لصاحب الحساب.
-        const parentSnapshot = await getDoc(doc(db, "parents", user.uid));
-        if (parentSnapshot.exists() && parentSnapshot.data().role === "parent") {
+        // قد ترفض القواعد حساب الطالبة من قراءة مستند parents ذي UID مختلف.
+        // نتعامل مع رفض هذه القراءة كإشارة للانتقال إلى التحقق من ملف الطالبة.
+        let parentSnapshot = null;
+        try {
+          parentSnapshot = await getDoc(doc(db, "parents", user.uid));
+        } catch (parentReadError) {
+          if (parentReadError.code !== "permission-denied") throw parentReadError;
+        }
+        if (parentSnapshot?.exists() && parentSnapshot.data().role === "parent") {
           if (parentSession) parentSession.hidden = false;
           if (parentCheckMessage) {
             parentCheckMessage.textContent = "جارٍ التحقق من الطالبات المرتبطات بحسابك...";
@@ -315,8 +321,10 @@ if (!isConfigured) {
           : "تعذر إكمال التحقق من قاعدة البيانات. حاول تحديث الصفحة.";
         if (parentSession && !parentSession.hidden && parentCheckMessage) {
           parentCheckMessage.textContent = errorText;
-        } else if (studentMessage) {
-          studentMessage.textContent = errorText;
+        } else {
+          const progressNote = document.getElementById("progress-note");
+          if (progressNote) progressNote.textContent = errorText;
+          if (studentMessage) studentMessage.textContent = errorText;
         }
       }
     });
