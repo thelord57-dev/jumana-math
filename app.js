@@ -168,25 +168,6 @@ if (!isConfigured) {
         }
         return;
 
-        const studentsQuery = query(
-          collection(db, "students"),
-          where("parentUid", "==", user.uid)
-        );
-        const studentsSnapshot = await getDocs(studentsQuery);
-
-        if (studentsSnapshot.empty) {
-          parentCheckMessage.textContent =
-            "تم التحقق من حساب ولي الأمر، لكن لا توجد طالبات مرتبطات به حتى الآن.";
-          return;
-        }
-
-        const studentNames = studentsSnapshot.docs
-          .map((studentDoc) => studentDoc.data().displayName)
-          .filter((name) => typeof name === "string" && name.trim());
-
-        parentCheckMessage.textContent = studentNames.length
-          ? `تم التحقق بنجاح. الطالبات المرتبطات بحسابك: ${studentNames.join("، ")}.`
-          : `تم العثور على ${studentsSnapshot.size} ملف طالبة مرتبط بحسابك.`;
       } catch (error) {
         console.error("Account permission check failed:", error);
         const errorText = error.code === "permission-denied"
