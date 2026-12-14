@@ -13,41 +13,40 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/parents/$(request.auth.uid)).data.role == 'parent';
     }
 
-    function isParentOf(studentUid) {
-      return isParent()
-        && get(/databases/$(database)/documents/students/$(studentUid)).data.parentUid == request.auth.uid;
-    }
-
-    // ولي الأمر يقرأ ملفه فقط. لا يسمح للمتصفح بتعديل الصلاحيات.
+    // ولي الأمر يقرأ مستنده فقط. لا يمكن تعديل مستندات الصلاحيات من الموقع.
     match /parents/{parentUid} {
       allow get: if signedIn() && request.auth.uid == parentUid;
       allow list, create, update, delete: if false;
     }
 
-    // الطالبة تقرأ ملفها، وولي الأمر يقرأ ملفات الطالبات المرتبطات به فقط.
-    // إنشاء ملفات الطالبات وتعديل بيانات الربط يتم إداريًا من Firebase Console.
+    // الطالبة تقرأ ملفها فقط، وولي الأمر يقرأ ملفات الطالبات المرتبطات به.
     match /students/{studentUid} {
       allow get: if signedIn()
-        && (request.auth.uid == studentUid || isParentOf(studentUid));
+        && (
+          request.auth.uid == studentUid
+          || (isParent() && resource.data.parentUid == request.auth.uid)
+        );
 
+      // يجب أن يتضمن استعلام ولي الأمر شرط where("parentUid", "==", request.auth.uid).
       allow list: if isParent()
         && resource.data.parentUid == request.auth.uid;
 
+      // إنشاء ملفات الطالبات وتعديل بيانات الربط يتم من Firebase Console فقط.
       allow create, update, delete: if false;
 
-      // المحاولات والتقدم تبقى مغلقة إلى أن نعتمد مخطط الحقول والتحقق منها.
+      // تبقى المحاولات والتقدم مغلقة حتى نعتمد قواعدها وحقولها بالتفصيل.
       match /{subcollection}/{documentId} {
         allow read, write: if false;
       }
     }
 
-    // محتوى الدروس المنشور للطالبات المسجلات فقط، قراءة دون تعديل.
+    // المحتوى متاح للقراءة للمستخدمين المسجلين فقط، دون تعديل.
     match /curriculum/{document=**} {
       allow read: if signedIn();
       allow write: if false;
     }
 
-    // أي مسار آخر مرفوض افتراضيًا.
+    // إغلاق أي مسار غير مذكور أعلاه.
     match /{document=**} {
       allow read, write: if false;
     }
