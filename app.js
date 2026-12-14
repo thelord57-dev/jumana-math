@@ -13,7 +13,9 @@ import {
   collection,
   query,
   where,
-  getDocs
+  getDocs,
+  addDoc,
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js?v=2";
 
@@ -57,6 +59,26 @@ if (!isConfigured) {
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+
+    // تحفظ المحاولة تحت ملف الطالبة المسجل دخولها فقط.
+    window.saveJumanaLessonAttempt = async ({ lessonId, answers }) => {
+      const activeUser = auth.currentUser;
+      if (!activeUser) throw new Error("يجب تسجيل الدخول أولًا.");
+      if (!Array.isArray(answers) || answers.length !== 3 ||
+          answers.some((answer) => !Number.isInteger(answer) || answer < 0 || answer > 2)) {
+        throw new Error("بيانات الإجابات غير مكتملة.");
+      }
+      const studentRef = doc(db, "students", activeUser.uid);
+      const studentSnapshot = await getDoc(studentRef);
+      if (!studentSnapshot.exists()) throw new Error("لم يتم العثور على ملف الطالبة.");
+      if (studentSnapshot.data().parentUid == null) throw new Error("ملف الطالبة غير مكتمل الربط بولي الأمر.");
+      return addDoc(collection(db, "students", activeUser.uid, "attempts"), {
+        studentUid: activeUser.uid,
+        lessonId,
+        answers,
+        createdAt: serverTimestamp()
+      });
+    };
 
     if (status) status.textContent = "تم تهيئة اتصال Firebase.";
 
