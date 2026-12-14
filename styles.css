@@ -76,3 +76,32 @@ footer small{color:#aa9eaa;font-size:.7rem}
 @media(max-width:480px){.stats-grid{gap:8px}.stat-card{padding:13px 5px}.stat-card small{font-size:.65rem}}
 
 .dashboard-logout{margin-top:14px;padding:9px 15px;border:1px solid #eadce5;border-radius:11px;background:#fff;color:#8c6b81;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
+
+
+/* نشاط الدرس الأول */
+.lesson-intro{color:#8f828f;font-size:.88rem;line-height:1.9}
+.lesson-goal{display:flex;flex-direction:column;gap:6px;margin:15px 0;padding:14px 16px;border-radius:14px;background:#fff3f7;color:#78556b;font-size:.85rem;line-height:1.8}
+.lesson-goal strong{color:#a45177}
+.lesson-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:17px 0}
+.lesson-steps>div{display:flex;flex-direction:column;gap:7px;padding:13px 11px;border:1px solid #f0e6ed;border-radius:14px;background:#fffbfd}
+.lesson-steps span{color:#b36a8b;font-size:.72rem;font-weight:800}
+.lesson-steps strong{color:#634d63;font-size:.9rem}
+.lesson-steps small{color:#958896;font-size:.72rem;line-height:1.7}
+.lesson-primary{width:100%;margin-top:12px;padding:13px 16px;border:0;border-radius:13px;background:#c8789c;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.lesson-primary:disabled{opacity:.45;cursor:not-allowed}
+.lesson-question-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px;color:#9b8193;font-size:.78rem}
+.lesson-question-top .coming-soon{margin:0}
+.lesson-visual{display:grid;place-items:center;min-height:90px;margin:17px 0;padding:16px;border:1px dashed #e6c9d8;border-radius:16px;background:#fff8fb;color:#9e5e7c;font-size:1.25rem;font-weight:800;text-align:center;line-height:1.8}
+.lesson-options{display:grid;gap:10px;margin:15px 0}
+.lesson-option{width:100%;padding:13px 15px;border:1px solid #eadce5;border-radius:13px;background:#fff;color:#634d63;font:inherit;font-size:.88rem;text-align:right;cursor:pointer}
+.lesson-option:disabled{cursor:default}
+.lesson-option.chosen-correct{border-color:#9bc6a0;background:#f0f8f0;color:#426a48}
+.lesson-option.chosen-wrong{border-color:#e5a5a5;background:#fff3f3;color:#a34d4d}
+.lesson-feedback{min-height:25px;margin:10px 0;color:#8f828f;font-size:.82rem;line-height:1.8}
+.lesson-feedback.correct{color:#42764a;font-weight:700}
+.lesson-feedback.try-again{color:#a45151}
+.lesson-finished{text-align:center}
+.finish-flower{font-size:2.4rem}
+.lesson-finished h2{margin:8px 0}
+.lesson-finished p{color:#8f828f;font-size:.85rem;line-height:1.9}
+@media(max-width:650px){.lesson-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-question-top{align-items:flex-start;flex-direction:column}}
