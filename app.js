@@ -2,7 +2,7 @@
 // لا نفعّل تسجيل الدخول أو قراءة بيانات الطالبة قبل إعداد Firebase وقواعد الأمان.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-import { firebaseConfig } from "./firebase-config.js";
+import { firebaseConfig } from "./firebase-config.js?v=2";
 
 const status = document.getElementById("connection-status");
 const isConfigured = firebaseConfig.apiKey &&
