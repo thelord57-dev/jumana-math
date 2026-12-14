@@ -1,11 +1,10 @@
 // إعدادات تطبيق Firebase للويب.
-// هذه القيم ليست كلمات مرور، لكن لا تضع هنا أي مفاتيح خاصة أو كلمات مرور.
-// انسخ القيم من Firebase Console > Project settings > Your apps.
+// هذه القيم جزء من إعداد تطبيق الويب وليست كلمات مرور أو مفاتيح خدمة خاصة.
 export const firebaseConfig = {
-  apiKey: "ضع-مفتاح-apiKey-هنا",
-  authDomain: "ضع-authDomain-هنا",
-  projectId: "ضع-projectId-هنا",
-  storageBucket: "ضع-storageBucket-هنا",
-  messagingSenderId: "ضع-messagingSenderId-هنا",
-  appId: "ضع-appId-هنا"
+  apiKey: "AIzaSyBee2LG6wasPCQtzsJ6DrPNmftN-BoJRts",
+  authDomain: "jumana-math.firebaseapp.com",
+  projectId: "jumana-math",
+  storageBucket: "jumana-math.firebasestorage.app",
+  messagingSenderId: "10100116897",
+  appId: "1:10100116897:web:ba8e3ab8c89230e2434fe0"
 };
