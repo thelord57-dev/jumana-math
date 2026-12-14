@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff6fa">
   <title>أكاديمية جمانة للرياضيات</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <main class="page">
@@ -23,7 +23,8 @@
         <span class="star" aria-hidden="true">🌷</span>
       </div>
       <div class="login-grid">
-        <section class="login-card">
+        <details class="login-card login-details">
+          <summary class="login-summary"><span class="login-icon" aria-hidden="true">👨‍👩‍👧</span><span class="login-summary-copy"><strong>حساب ولي الأمر</strong><small>إدارة الأكاديمية ومتابعة تقدم الطالبات</small></span><span class="summary-chevron" aria-hidden="true">⌄</span></summary>
           <h3>دخول ولي الأمر</h3>
           <p>لإدارة الأكاديمية ومتابعة تقدم الطالبات.</p>
           <form id="parent-login-form">
@@ -39,8 +40,9 @@
             <p id="parent-check-message" role="status" aria-live="polite">سيتم التحقق من صلاحية ولي الأمر عند تسجيل الدخول.</p>
             <button id="parent-logout-button" class="secondary-button" type="button">تسجيل الخروج</button>
           </div>
-        </section>
-        <section class="login-card student-login-card">
+        </details>
+        <details class="login-card student-login-card login-details">
+          <summary class="login-summary"><span class="login-icon" aria-hidden="true">🌸</span><span class="login-summary-copy"><strong>حساب الطالبة</strong><small>الدخول إلى رحلتك التعليمية</small></span><span class="summary-chevron" aria-hidden="true">⌄</span></summary>
           <h3>دخول الطالبة</h3>
           <p>أدخلي اسم المستخدم وكلمة المرور الخاصة بك.</p>
           <form id="student-login-form">
@@ -57,10 +59,21 @@
             <button id="student-logout-button" class="secondary-button" type="button">تسجيل الخروج</button>
           </div>
           <small>اسم المستخدم لا يحتاج إلى بريد إلكتروني حقيقي.</small>
-        </section>
+        </details>
       </div>
     </section>
 
+    <div id="student-dashboard" hidden>
+      <section class="student-welcome-panel">
+        <p class="eyebrow">مساحتك التعليمية</p>
+        <h2 id="dashboard-welcome">أهلًا بك يا جمانة 🌷</h2>
+        <p>كل يوم تتعلمين شيئًا جديدًا، وكل خطوة تقرّبك من التفوق.</p>
+      </section>
+      <section class="stats-grid" aria-label="إحصائيات التقدم">
+        <article class="stat-card"><span>📚</span><strong id="completed-lessons">0</strong><small>دروس مكتملة</small></article>
+        <article class="stat-card"><span>⭐</span><strong id="earned-stars">0</strong><small>نجوم مكتسبة</small></article>
+        <article class="stat-card"><span>🎯</span><strong id="completion-rate">0%</strong><small>نسبة الإنجاز</small></article>
+      </section>
     <section class="panel">
       <div class="section-top">
         <div><p class="eyebrow">رحلتك التعليمية</p><h2>الفصل الدراسي الأول</h2></div>
@@ -83,6 +96,7 @@
         <article class="day-card thursday"><span class="day">الخميس</span><h3>اختبار الأسبوع</h3><p>نراجع ما تعلمناه ونحتفل بتقدمنا.</p><span class="state">بعد أنشطة الأسبوع</span></article>
       </div>
     </section>
+    </div>
 
     <footer>
       <p>أحسنتِ يا جمانة! كل محاولة تقرّبك من هدفك 🌷</p>
