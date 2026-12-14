@@ -18,6 +18,10 @@ import {
 import { firebaseConfig } from "./firebase-config.js?v=2";
 
 const status = document.getElementById("connection-status");
+const loginPanel = document.querySelector(".login-panel");
+const hero = document.querySelector(".hero");
+const studentDashboard = document.getElementById("student-dashboard");
+const dashboardWelcome = document.getElementById("dashboard-welcome");
 const parentForm = document.getElementById("parent-login-form");
 const parentEmailInput = document.getElementById("parent-email");
 const parentPasswordInput = document.getElementById("parent-password");
@@ -114,6 +118,9 @@ if (!isConfigured) {
 
     onAuthStateChanged(auth, async (user) => {
       const signedIn = Boolean(user);
+      if (loginPanel) loginPanel.hidden = false;
+      if (hero) hero.hidden = false;
+      if (studentDashboard) studentDashboard.hidden = true;
       if (parentForm) parentForm.hidden = signedIn;
       if (studentForm) studentForm.hidden = signedIn;
       if (parentSession) parentSession.hidden = true;
@@ -163,6 +170,10 @@ if (!isConfigured) {
         }
         const studentData = studentSnapshot.data();
         if (studentSession) studentSession.hidden = false;
+        if (loginPanel) loginPanel.hidden = true;
+        if (hero) hero.hidden = true;
+        if (studentDashboard) studentDashboard.hidden = false;
+        if (dashboardWelcome) dashboardWelcome.textContent = `أهلًا بك يا ${studentData.displayName || "بطلتنا"} 🌷`;
         if (studentWelcome) {
           studentWelcome.textContent = `أهلًا بك يا ${studentData.displayName || "بطلتنا"}! حسابك جاهز، وستظهر أنشطتك هنا.`;
         }
