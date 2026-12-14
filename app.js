@@ -9,7 +9,11 @@ import {
 import {
   getFirestore,
   doc,
-  getDoc
+  getDoc,
+  collection,
+  query,
+  where,
+  getDocs
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js?v=2";
 
@@ -104,8 +108,25 @@ if (!isConfigured) {
           return;
         }
 
-        parentCheckMessage.textContent =
-          "تم التحقق بنجاح: حساب ولي الأمر مرتبط بقاعدة البيانات وصلاحياته صحيحة.";
+        const studentsQuery = query(
+          collection(db, "students"),
+          where("parentUid", "==", user.uid)
+        );
+        const studentsSnapshot = await getDocs(studentsQuery);
+
+        if (studentsSnapshot.empty) {
+          parentCheckMessage.textContent =
+            "تم التحقق من حساب ولي الأمر، لكن لا توجد طالبات مرتبطات به حتى الآن.";
+          return;
+        }
+
+        const studentNames = studentsSnapshot.docs
+          .map((studentDoc) => studentDoc.data().displayName)
+          .filter((name) => typeof name === "string" && name.trim());
+
+        parentCheckMessage.textContent = studentNames.length
+          ? `تم التحقق بنجاح. الطالبات المرتبطات بحسابك: ${studentNames.join("، ")}.`
+          : `تم العثور على ${studentsSnapshot.size} ملف طالبة مرتبط بحسابك.`;
       } catch (error) {
         console.error("Parent permission check failed:", error);
         parentCheckMessage.textContent =
