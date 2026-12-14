@@ -116,3 +116,6 @@ footer small{color:#aa9eaa;font-size:.7rem}
 .parent-attempt{margin-top:9px;padding:10px;border-radius:11px;background:#fff8fb;font-size:.82rem}
 .parent-attempt summary{cursor:pointer;font-weight:700;color:#8e5875}
 .parent-attempt ol{padding-right:22px;line-height:1.9;color:#6d5c6b}
+
+/* إظهار التقدم المحسوب من المحاولات */
+.progress span{transition:width .35s ease}
