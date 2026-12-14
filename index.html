@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff6fa">
   <title>أكاديمية جمانة للرياضيات</title>
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <main class="page">
@@ -84,6 +84,36 @@
       <p class="muted" id="progress-note">ستبدأ هذه الإحصائيات بالتحديث تلقائيًا عند إنجاز الدروس والأنشطة.</p>
     </section>
 
+      <section class="lesson-launch panel" aria-labelledby="lesson-heading">
+        <div class="section-top">
+          <div><p class="eyebrow">ابدئي رحلتك</p><h2 id="lesson-heading">الدرس الأول: الآحاد والعشرات</h2></div>
+          <span class="grade">20 دقيقة</span>
+        </div>
+        <p class="lesson-intro">في هذه المغامرة سنتعرف كيف نجمع الآحاد لنكوّن عشرة، وكيف نقرأ الأعداد المكونة من عشرات وآحاد.</p>
+        <div class="lesson-goal"><strong>هدفنا اليوم</strong><span>أن تميّزي العشرات والآحاد في الأعداد حتى 99.</span></div>
+        <div class="lesson-steps">
+          <div><span>٤ دقائق</span><strong>أكتشف</strong><small>أتعرف إلى مكعبات الآحاد والعشرة.</small></div>
+          <div><span>٥ دقائق</span><strong>أفهم</strong><small>أتعلم أن 10 آحاد تساوي عشرة واحدة.</small></div>
+          <div><span>٦ دقائق</span><strong>أتدرّب</strong><small>أمثل الأعداد بالعشرات والآحاد.</small></div>
+          <div><span>٥ دقائق</span><strong>أتحدّى</strong><small>أجيب عن أسئلة المغامرة.</small></div>
+        </div>
+        <button id="start-lesson-button" class="lesson-primary" type="button">ابدئي المغامرة</button>
+      </section>
+      <section id="lesson-activity" class="panel lesson-activity" hidden aria-live="polite">
+        <div class="lesson-question-top"><span class="coming-soon">مغامرة الآحاد والعشرات</span><span id="lesson-question-count">السؤال 1 من 3</span></div>
+        <h2 id="lesson-question-title">كم عشرة لدينا؟</h2>
+        <p id="lesson-question-prompt" class="lesson-intro"></p>
+        <div id="lesson-visual" class="lesson-visual" aria-hidden="true"></div>
+        <div id="lesson-options" class="lesson-options"></div>
+        <p id="lesson-feedback" class="lesson-feedback" role="status"></p>
+        <button id="lesson-next-button" class="lesson-primary" type="button" disabled>السؤال التالي</button>
+      </section>
+      <section id="lesson-finished" class="panel lesson-finished" hidden>
+        <div class="finish-flower">🌟</div>
+        <h2>أحسنتِ يا جمانة!</h2>
+        <p>أنهيتِ أسئلة مغامرة الآحاد والعشرات. راجعي إجاباتك مع ولي الأمر، وسنضيف حفظ التقدم والنجوم بعد تفعيل سجل المحاولات الآمن.</p>
+        <button id="lesson-retry-button" class="lesson-primary" type="button">أعيدي النشاط</button>
+      </section>
     <section class="week">
       <div class="section-top">
         <div><p class="eyebrow">الأسبوع الأول</p><h2>مغامرتنا الأولى</h2></div>
@@ -104,6 +134,7 @@
       <small id="connection-status" role="status">المنصة في مرحلة الإعداد</small>
     </footer>
   </main>
-  <script type="module" src="app.js?v=8"></script>
+  <script type="module" src="app.js?v=9"></script>
+  <script type="module" src="lesson.js?v=1"></script>
 </body>
 </html>
