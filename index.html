@@ -42,9 +42,21 @@
         </section>
         <section class="login-card student-login-card">
           <h3>دخول الطالبة</h3>
-          <p>ستدخل كل طالبة باسم مستخدم وكلمة مرور خاصة بها.</p>
-          <div class="coming-soon">دخول الطالبات قيد الإعداد</div>
-          <small>سنفعّل هذا الخيار بعد تجهيز حسابات الطالبات وربطها بأمان، حتى تبقى نتائج كل طالبة مستقلة.</small>
+          <p>أدخلي اسم المستخدم وكلمة المرور الخاصة بك.</p>
+          <form id="student-login-form">
+            <label for="student-username">اسم المستخدم</label>
+            <input id="student-username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="مثال: jumana" required>
+            <label for="student-password">كلمة المرور</label>
+            <input id="student-password" name="password" type="password" autocomplete="current-password" placeholder="كلمة المرور" required>
+            <button id="student-login-button" type="submit">دخول الطالبة</button>
+          </form>
+          <p id="student-login-message" class="form-message" role="status" aria-live="polite"></p>
+          <div id="student-session" class="session-box" hidden>
+            <strong id="student-welcome">أهلًا بك!</strong>
+            <p>تم التحقق من حسابك بنجاح.</p>
+            <button id="student-logout-button" class="secondary-button" type="button">تسجيل الخروج</button>
+          </div>
+          <small>اسم المستخدم لا يحتاج إلى بريد إلكتروني حقيقي.</small>
         </section>
       </div>
     </section>
@@ -77,6 +89,6 @@
       <small id="connection-status" role="status">المنصة في مرحلة الإعداد</small>
     </footer>
   </main>
-  <script type="module" src="app.js?v=5"></script>
+  <script type="module" src="app.js?v=6"></script>
 </body>
 </html>
