@@ -13,13 +13,16 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/parents/$(request.auth.uid)).data.role == 'parent';
     }
 
-    // ولي الأمر يقرأ مستنده فقط. لا يمكن تعديل مستندات الصلاحيات من الموقع.
+    function isParentOf(studentUid) {
+      return isParent()
+        && get(/databases/$(database)/documents/students/$(studentUid)).data.parentUid == request.auth.uid;
+    }
+
     match /parents/{parentUid} {
       allow get: if signedIn() && request.auth.uid == parentUid;
       allow list, create, update, delete: if false;
     }
 
-    // الطالبة تقرأ ملفها فقط، وولي الأمر يقرأ ملفات الطالبات المرتبطات به.
     match /students/{studentUid} {
       allow get: if signedIn()
         && (
@@ -27,26 +30,47 @@ service cloud.firestore {
           || (isParent() && resource.data.parentUid == request.auth.uid)
         );
 
-      // يجب أن يتضمن استعلام ولي الأمر شرط where("parentUid", "==", request.auth.uid).
       allow list: if isParent()
         && resource.data.parentUid == request.auth.uid;
 
-      // إنشاء ملفات الطالبات وتعديل بيانات الربط يتم من Firebase Console فقط.
       allow create, update, delete: if false;
 
-      // تبقى المحاولات والتقدم مغلقة حتى نعتمد قواعدها وحقولها بالتفصيل.
+      match /attempts/{attemptId} {
+        allow get, list: if signedIn()
+          && (request.auth.uid == studentUid || isParentOf(studentUid));
+
+        allow create: if signedIn()
+          && request.auth.uid == studentUid
+          && request.resource.data.keys().hasAll(['studentUid', 'lessonId', 'answers', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['studentUid', 'lessonId', 'answers', 'createdAt'])
+          && request.resource.data.studentUid == studentUid
+          && request.resource.data.lessonId == 'place-value-ones-tens'
+          && request.resource.data.answers is list
+          && request.resource.data.answers.size() == 3
+          && request.resource.data.answers[0] is int
+          && request.resource.data.answers[0] >= 0
+          && request.resource.data.answers[0] <= 2
+          && request.resource.data.answers[1] is int
+          && request.resource.data.answers[1] >= 0
+          && request.resource.data.answers[1] <= 2
+          && request.resource.data.answers[2] is int
+          && request.resource.data.answers[2] >= 0
+          && request.resource.data.answers[2] <= 2
+          && request.resource.data.createdAt == request.time;
+
+        allow update, delete: if false;
+      }
+
       match /{subcollection}/{documentId} {
         allow read, write: if false;
       }
     }
 
-    // المحتوى متاح للقراءة للمستخدمين المسجلين فقط، دون تعديل.
     match /curriculum/{document=**} {
       allow read: if signedIn();
       allow write: if false;
     }
 
-    // إغلاق أي مسار غير مذكور أعلاه.
     match /{document=**} {
       allow read, write: if false;
     }
