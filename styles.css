@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap');
+:root{font-family:"Almarai",Tahoma,sans-serif;color:#514253;background:#fff9fc;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 8% 4%,#ffe8f1 0,transparent 28rem),radial-gradient(circle at 96% 36%,#eeeaff 0,transparent 26rem),#fff9fc}
+.page{width:min(980px,calc(100% - 32px));margin:auto;padding:30px 0 26px}
+.hero{text-align:center;padding:24px 16px 34px}
+.flower{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 14px;border-radius:20px;background:#f9e1eb;color:#bd6389;font-size:31px}
+.eyebrow{margin:0 0 9px;color:#b36a8b;font-size:.82rem;font-weight:800}
+h1{margin:0;color:#684b63;font-size:clamp(1.8rem,5vw,2.7rem)}
+.intro{margin:13px 0 18px;color:#8c7e8b;line-height:1.9}
+.time-pill,.grade,.state{display:inline-block;border-radius:999px;padding:9px 14px;background:#fff0f5;color:#a45177;font-size:.8rem;font-weight:700}
+.panel,.week{margin:0 0 21px;padding:23px;background:#fff;border:1px solid #f1e5ec;border-radius:23px;box-shadow:0 10px 30px #684b630b}
+.section-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+h2{margin:0;color:#634e64;font-size:1.2rem}
+.grade{background:#f1edff;color:#7865a1}
+.progress{height:11px;overflow:hidden;border-radius:20px;background:#f2edf1}
+.progress span{display:block;width:0;height:100%;border-radius:20px;background:#d98eae}
+.muted{margin:11px 0 0;color:#9a8e9a;font-size:.82rem;line-height:1.8}
+.star{font-size:1.7rem}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+.day-card{min-height:166px;padding:15px 12px;border:1px solid #f0e6ed;border-radius:17px;background:#fffbfd}
+.day{color:#b46b8c;font-size:.78rem;font-weight:800}
+h3{margin:13px 0 7px;color:#634d63;font-size:.98rem}
+.day-card p{min-height:43px;margin:0 0 11px;color:#8f828f;font-size:.75rem;line-height:1.8}
+.state{padding:6px 9px;background:#f6f1f5;color:#8e7f8e;font-size:.65rem}
+.thursday{background:#fffaf0;border-color:#f2e7cd}
+.thursday .day{color:#a47a39}
+footer{text-align:center;padding:10px;color:#8d808e;font-size:.82rem}
+footer p{margin:0 0 9px}
+footer small{color:#aa9eaa;font-size:.7rem}
+@media(max-width:760px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}.day-card:last-child{grid-column:1/-1}.section-top{align-items:flex-start;flex-direction:column}}
+@media(max-width:380px){.page{width:calc(100% - 22px)}.panel,.week{padding:17px}}
