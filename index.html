@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff6fa">
   <title>أكاديمية جمانة للرياضيات</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <main class="page">
@@ -17,13 +17,45 @@
       <div class="time-pill">⏱️ 20 دقيقة من التعلّم الممتع يوميًا</div>
     </header>
 
+    <section class="login-panel" aria-labelledby="login-title">
+      <div class="section-top">
+        <div><p class="eyebrow">أهلًا بك</p><h2 id="login-title">اختاري طريقة الدخول</h2></div>
+        <span class="star" aria-hidden="true">🌷</span>
+      </div>
+      <div class="login-grid">
+        <section class="login-card">
+          <h3>دخول ولي الأمر</h3>
+          <p>لإدارة الأكاديمية ومتابعة تقدم الطالبات.</p>
+          <form id="parent-login-form">
+            <label for="parent-email">البريد الإلكتروني</label>
+            <input id="parent-email" name="email" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="أدخل البريد الإلكتروني" required>
+            <label for="parent-password">كلمة المرور</label>
+            <input id="parent-password" name="password" type="password" autocomplete="new-password" placeholder="أدخل كلمة المرور" required>
+            <button id="parent-login-button" type="submit">دخول ولي الأمر</button>
+          </form>
+          <p id="login-message" class="form-message" role="status" aria-live="polite"></p>
+          <div id="parent-session" class="session-box" hidden>
+            <strong>تم تسجيل الدخول بنجاح.</strong>
+            <p>سيتم تفعيل لوحة متابعة الطالبات بعد إكمال إعداد صلاحيات قاعدة البيانات.</p>
+            <button id="parent-logout-button" class="secondary-button" type="button">تسجيل الخروج</button>
+          </div>
+        </section>
+        <section class="login-card student-login-card">
+          <h3>دخول الطالبة</h3>
+          <p>ستدخل كل طالبة باسم مستخدم وكلمة مرور خاصة بها.</p>
+          <div class="coming-soon">دخول الطالبات قيد الإعداد</div>
+          <small>سنفعّل هذا الخيار بعد تجهيز حسابات الطالبات وربطها بأمان، حتى تبقى نتائج كل طالبة مستقلة.</small>
+        </section>
+      </div>
+    </section>
+
     <section class="panel">
       <div class="section-top">
         <div><p class="eyebrow">رحلتك التعليمية</p><h2>الفصل الدراسي الأول</h2></div>
         <span class="grade">الصف الثاني الابتدائي</span>
       </div>
       <div class="progress" role="progressbar" aria-label="التقدم في البرنامج" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-      <p class="muted" id="progress-note">سيظهر تقدمك وإنجازاتك هنا بعد تسجيل الدخول.</p>
+      <p class="muted" id="progress-note">سيظهر تقدم الطالبة وإنجازاتها هنا بعد تسجيل الدخول.</p>
     </section>
 
     <section class="week">
@@ -45,6 +77,6 @@
       <small id="connection-status" role="status">المنصة في مرحلة الإعداد</small>
     </footer>
   </main>
-  <script type="module" src="app.js?v=2"></script>
+  <script type="module" src="app.js?v=3"></script>
 </body>
 </html>
