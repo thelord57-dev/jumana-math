@@ -140,3 +140,6 @@ footer small{color:#aa9eaa;font-size:.7rem}
 .lesson-option{transition:transform .12s ease,box-shadow .12s ease}
 .lesson-option:active{transform:scale(.99)}
 @media(max-width:480px){.stage-heading{align-items:flex-start;flex-direction:column}.ten-rod>span{height:120px}}
+
+/* إبراز نص السؤال للطفلة */
+#lesson-question-prompt{margin:16px 0;padding:17px 18px;border:1px solid #f0d5e2;border-right:5px solid #d88eae;border-radius:16px;background:linear-gradient(135deg,#fff2f7 0%,#f7f3ff 100%);color:#59445a;font-size:clamp(1.05rem,3.8vw,1.22rem);font-weight:800;line-height:2;text-align:right;box-shadow:0 5px 16px #8b587510}
