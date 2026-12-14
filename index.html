@@ -38,6 +38,11 @@
           <div id="parent-session" class="session-box" hidden>
             <strong>تم تسجيل الدخول بنجاح.</strong>
             <p id="parent-check-message" role="status" aria-live="polite">سيتم التحقق من صلاحية ولي الأمر عند تسجيل الدخول.</p>
+            <section id="parent-dashboard" class="parent-dashboard" hidden>
+              <h3>متابعة الطالبات</h3>
+              <p class="muted">تظهر هنا المحاولات التي حفظتها كل طالبة.</p>
+              <div id="parent-students-list"></div>
+            </section>
             <button id="parent-logout-button" class="secondary-button" type="button">تسجيل الخروج</button>
           </div>
         </details>
@@ -135,7 +140,7 @@
       <small id="connection-status" role="status">المنصة في مرحلة الإعداد</small>
     </footer>
   </main>
-  <script type="module" src="app.js?v=10"></script>
+  <script type="module" src="app.js?v=11"></script>
   <script type="module" src="lesson.js?v=2"></script>
 </body>
 </html>
