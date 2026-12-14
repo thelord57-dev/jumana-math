@@ -43,6 +43,13 @@ const studentSession = document.getElementById("student-session");
 const studentWelcome = document.getElementById("student-welcome");
 const studentLogoutButton = document.getElementById("student-logout-button");
 
+// بداية السجل التعليمي المعتمد؛ المحاولات السابقة لهذا الوقت كانت تجريبية ولا تدخل في العدادات.
+const progressResetAt = new Date("2026-12-14T23:52:46+03:00");
+const isCurrentProgressAttempt = (attempt) => {
+  const createdAt = attempt.createdAt?.toDate?.();
+  return Boolean(createdAt && createdAt >= progressResetAt);
+};
+
 const isConfigured = Boolean(
   firebaseConfig.apiKey &&
   firebaseConfig.apiKey !== "ضع-مفتاح-apiKey-هنا" &&
@@ -194,7 +201,8 @@ if (!isConfigured) {
             const attemptsSnapshot = await getDocs(
               collection(db, "students", studentDoc.id, "attempts")
             );
-            totalAttempts += attemptsSnapshot.size;
+            const currentAttempts = attemptsSnapshot.docs.filter((item) => isCurrentProgressAttempt(item.data()));
+            totalAttempts += currentAttempts.length;
 
             const card = document.createElement("article");
             card.className = "parent-student-card";
@@ -203,12 +211,12 @@ if (!isConfigured) {
             const summary = document.createElement("p");
             summary.className = "parent-student-summary";
             const completedLessons = new Set(
-              attemptsSnapshot.docs.map((item) => item.data().lessonId)
+              currentAttempts.map((item) => item.data().lessonId)
             ).size;
             summary.textContent = `الدروس المكتملة: ${completedLessons} · المحاولات المسجلة: ${attemptsSnapshot.size}`;
             card.append(heading, summary);
 
-            const attempts = attemptsSnapshot.docs
+            const attempts = currentAttempts
               .map((item) => ({ id: item.id, ...item.data() }))
               .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
 
@@ -278,7 +286,7 @@ if (!isConfigured) {
         const attemptsSnapshot = await getDocs(
           collection(db, "students", user.uid, "attempts")
         );
-        const attempts = attemptsSnapshot.docs.map((item) => item.data());
+        const attempts = attemptsSnapshot.docs.map((item) => item.data()).filter(isCurrentProgressAttempt);
         const completedLessons = new Set(attempts.map((item) => item.lessonId)).size;
         const correctAnswersByLesson = {
           "place-value-ones-tens": [0, 1, 2]
