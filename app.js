@@ -126,35 +126,47 @@ if (!isConfigured) {
       }
 
       try {
-        // أولًا: نتحقق هل الحساب حساب طالبة، بقراءة ملف UID نفسه فقط.
-        const studentSnapshot = await getDoc(doc(db, "students", user.uid));
-        if (studentSnapshot.exists()) {
-          const studentData = studentSnapshot.data();
-          if (studentSession) studentSession.hidden = false;
-          if (studentWelcome) {
-            studentWelcome.textContent = `أهلًا بك يا ${studentData.displayName || "بطلتنا"}! حسابك جاهز، وستظهر أنشطتك هنا.`;
-          }
-          return;
-        }
-
-        // ثانيًا: إذا لم يكن حساب طالبة، نتحقق من حساب ولي الأمر.
-        if (parentSession) parentSession.hidden = false;
-        if (parentCheckMessage) {
-          parentCheckMessage.textContent = "جارٍ التحقق من صلاحية ولي الأمر...";
-        }
-
+        // أولًا: نتحقق من مستند ولي الأمر؛ هذا المسار مسموح لصاحب الحساب.
         const parentSnapshot = await getDoc(doc(db, "parents", user.uid));
-        if (!parentSnapshot.exists()) {
-          parentCheckMessage.textContent =
-            "تم تسجيل الدخول، لكن لم يُعثر على ملف ولي الأمر أو الطالبة.";
+        if (parentSnapshot.exists() && parentSnapshot.data().role === "parent") {
+          if (parentSession) parentSession.hidden = false;
+          if (parentCheckMessage) {
+            parentCheckMessage.textContent = "جارٍ التحقق من الطالبات المرتبطات بحسابك...";
+          }
+
+          const studentsQuery = query(
+            collection(db, "students"),
+            where("parentUid", "==", user.uid)
+          );
+          const studentsSnapshot = await getDocs(studentsQuery);
+
+          if (studentsSnapshot.empty) {
+            parentCheckMessage.textContent =
+              "تم التحقق من حساب ولي الأمر، لكن لا توجد طالبات مرتبطات به حتى الآن.";
+            return;
+          }
+
+          const studentNames = studentsSnapshot.docs
+            .map((studentDoc) => studentDoc.data().displayName)
+            .filter((name) => typeof name === "string" && name.trim());
+
+          parentCheckMessage.textContent = studentNames.length
+            ? `تم التحقق بنجاح. الطالبات المرتبطات بحسابك: ${studentNames.join("، ")}.`
+            : `تم العثور على ${studentsSnapshot.size} ملف طالبة مرتبط بحسابك.`;
           return;
         }
 
-        if (parentSnapshot.data().role !== "parent") {
-          parentCheckMessage.textContent =
-            "تم العثور على الملف، لكن صلاحية ولي الأمر غير معرّفة بشكل صحيح.";
-          return;
+        // ثانيًا: إذا لم يكن حساب ولي أمر، نتحقق من ملف الطالبة ذات UID نفسه.
+        const studentSnapshot = await getDoc(doc(db, "students", user.uid));
+        if (!studentSnapshot.exists()) {
+          throw new Error("لم يُعثر على ملف للطالبة أو ولي الأمر.");
         }
+        const studentData = studentSnapshot.data();
+        if (studentSession) studentSession.hidden = false;
+        if (studentWelcome) {
+          studentWelcome.textContent = `أهلًا بك يا ${studentData.displayName || "بطلتنا"}! حسابك جاهز، وستظهر أنشطتك هنا.`;
+        }
+        return;
 
         const studentsQuery = query(
           collection(db, "students"),
