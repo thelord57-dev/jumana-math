@@ -231,28 +231,32 @@ if (!isConfigured) {
               const detail = document.createElement("details");
               detail.className = "parent-attempt";
               const summaryLine = document.createElement("summary");
-              summaryLine.textContent = attempt.lessonId === "place-value-ones-tens"
-                ? "الدرس الأول: الآحاد والعشرات"
-                : "نشاط تعليمي";
+              const dayLabels = {
+                "week1-day1": "الأحد: أكتشف الآحاد والعشرات",
+                "week1-day2": "الاثنين: أكون الأعداد",
+                "week1-day3": "الثلاثاء: أفكك الأعداد",
+                "week1-day4": "الأربعاء: أقرأ وأقارن الأعداد",
+                "week1-day5": "الخميس: اختبار الأسبوع"
+              };
+              summaryLine.textContent = dayLabels[attempt.lessonId] || "نشاط تعليمي";
               const date = document.createElement("p");
               date.className = "muted";
               date.textContent = attempt.createdAt?.toDate
                 ? attempt.createdAt.toDate().toLocaleString("ar-SA")
                 : "وقت الحفظ غير متاح";
               const answerList = document.createElement("ol");
-              const prompts = [
-                "تكوين عشرة من 10 آحاد",
-                "تحليل العدد 24 إلى عشرات وآحاد",
-                "تكوين عدد من 3 عشرات و5 آحاد"
-              ];
-              const choices = [
-                ["عشرة واحدة", "آحادان", "مئة واحدة"],
-                ["4 عشرات و2 آحاد", "عشرتان و4 آحاد", "عشرتان و2 آحاد"],
-                ["53", "30", "35"]
-              ];
+              const answerSets = {
+                "week1-day1": [["10 آحاد تساوي:", ["عشرة واحدة","آحادين","مئة واحدة"]], ["في العدد 24، كم عشرة وكم آحادًا؟", ["4 عشرات و2 آحاد","عشرتان و4 آحاد","عشرتان و2 آحاد"]], ["3 عشرات و5 آحاد تكوّن العدد:", ["53","30","35"]]],
+                "week1-day2": [["4 عشرات و6 آحاد تساوي:", ["64","46","10"]], ["العدد 82 يتكون من:", ["8 عشرات و2 آحاد","2 عشرات و8 آحاد","8 آحاد و2 عشرات"]], ["3 عشرات و0 آحاد تساوي:", ["3","30","300"]]],
+                "week1-day3": [["تحليل 35 هو:", ["30 + 5","3 + 50","5 + 3"]], ["ما العدد الذي يمثله 60 + 9؟", ["96","69","609"]], ["قيمة الرقم 4 في العدد ٤٢ هي:", ["4","40","2"]]],
+                "week1-day4": [["أي العددين أكبر؟ 47 أم 74", ["47","74","متساويان"]], ["رتبي تصاعديًا: 31، 13، 21", ["13، 21، 31","31، 21، 13","21، 13، 31"]], ["العدد الأصغر هو:", ["66","60","69"]]],
+                "week1-day5": [["في العدد 83، كم عشرة وكم آحادًا؟", ["8 عشرات و3 آحاد","3 عشرات و8 آحاد","8 آحاد و3 عشرات"]], ["أي تحليل صحيح للعدد ٤٦؟", ["40 + 6","4 + 60","6 + 4"]], ["أي العددين أكبر؟ 58 أم 85", ["58","85","متساويان"]]]
+              };
+              const promptsAndChoices = answerSets[attempt.lessonId] || [];
               (attempt.answers || []).forEach((answer, index) => {
                 const item = document.createElement("li");
-                item.textContent = `${prompts[index] || "السؤال"}: ${choices[index]?.[answer] ?? "إجابة غير معروفة"}`;
+                const entry = promptsAndChoices[index];
+                item.textContent = `${entry?.[0] || "السؤال"}: ${entry?.[1]?.[answer] ?? "إجابة غير معروفة"}`;
                 answerList.append(item);
               });
               detail.append(summaryLine, date, answerList);
@@ -289,7 +293,11 @@ if (!isConfigured) {
         const attempts = attemptsSnapshot.docs.map((item) => item.data()).filter(isCurrentProgressAttempt);
         const completedLessons = new Set(attempts.map((item) => item.lessonId)).size;
         const correctAnswersByLesson = {
-          "place-value-ones-tens": [0, 1, 2]
+          "week1-day1": [0, 1, 2],
+          "week1-day2": [1, 0, 1],
+          "week1-day3": [0, 1, 1],
+          "week1-day4": [1, 0, 1],
+          "week1-day5": [0, 0, 1]
         };
         const earnedStars = attempts.reduce((sum, attempt) => {
           const correct = correctAnswersByLesson[attempt.lessonId] || [];
@@ -297,7 +305,7 @@ if (!isConfigured) {
             (answer, index) => answer === correct[index]
           ).length;
         }, 0);
-        const publishedLessons = 1;
+        const publishedLessons = 5;
         const completionRate = Math.min(
           100,
           Math.round((completedLessons / publishedLessons) * 100)
