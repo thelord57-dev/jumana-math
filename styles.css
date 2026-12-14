@@ -119,3 +119,24 @@ footer small{color:#aa9eaa;font-size:.7rem}
 
 /* إظهار التقدم المحسوب من المحاولات */
 .progress span{transition:width .35s ease}
+
+
+/* مشاهد مغامرة الآحاد والعشرات */
+.stage-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;color:#8e5875;font-size:.82rem}
+.stage-heading span{color:#a493a2;font-size:.72rem}
+.stage-progress{height:8px;margin:0 0 18px;overflow:hidden;border-radius:20px;background:#f4edf2}
+.stage-progress span{display:block;width:20%;height:100%;border-radius:20px;background:linear-gradient(90deg,#d88eae,#a99ad8);transition:width .3s ease}
+.adventure-scene,.game-scene,.guardian-scene,.medal-scene{display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,34px);min-height:120px}
+.scene-emoji{font-size:clamp(2.5rem,10vw,4.2rem);filter:drop-shadow(0 5px 5px #7b59751c)}
+.game-scene span,.guardian-scene span,.medal-scene span{font-size:clamp(2.4rem,9vw,4rem)}
+.visual-caption{margin:10px 0 0;color:#92798b;font-size:.78rem;font-weight:700;text-align:center}
+.blocks-demo{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;padding:8px}
+.ten-rod{display:flex;flex-direction:column;align-items:center;gap:7px}
+.ten-rod>span{display:grid;place-items:center;width:45px;height:145px;border:2px solid #8b9bd0;border-radius:9px;background:repeating-linear-gradient(to bottom,#c9d6ff 0 12px,#879bd7 12px 14px);color:#394d8c;font-weight:800}
+.ten-rod small{color:#7865a1;font-size:.72rem}
+.ones-demo{display:grid;grid-template-columns:repeat(5,22px);gap:5px}
+.ones-demo i{width:22px;height:22px;border:1px solid #d9a84e;border-radius:5px;background:linear-gradient(135deg,#ffe9a8,#f3bd54);box-shadow:0 2px 3px #9b6e2822}
+.lesson-visual{display:block;min-height:125px;padding:15px}
+.lesson-option{transition:transform .12s ease,box-shadow .12s ease}
+.lesson-option:active{transform:scale(.99)}
+@media(max-width:480px){.stage-heading{align-items:flex-start;flex-direction:column}.ten-rod>span{height:120px}}
