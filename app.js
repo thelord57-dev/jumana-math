@@ -50,6 +50,53 @@ const isCurrentProgressAttempt = (attempt) => {
   return Boolean(createdAt && createdAt >= progressResetAt);
 };
 
+
+// مفاتيح الإجابات الصحيحة لاختبارات الأيام الخمسة.
+const correctAnswersByLesson = {
+  "week1-day1": [0, 1, 2],
+  "week1-day2": [1, 0, 1],
+  "week1-day3": [0, 1, 1],
+  "week1-day4": [1, 0, 1],
+  "week1-day5": [0, 0, 1]
+};
+const lessonTitles = {
+  "week1-day1": "الأحد: الآحاد والعشرات",
+  "week1-day2": "الاثنين: تكوين الأعداد",
+  "week1-day3": "الثلاثاء: تفكيك الأعداد",
+  "week1-day4": "الأربعاء: قراءة ومقارنة الأعداد",
+  "week1-day5": "الخميس: اختبار الأسبوع"
+};
+function summarizeProgress(attempts) {
+  // نحتسب أفضل نتيجة محفوظة لكل يوم، فلا تتضخم الدرجات بسبب إعادة النشاط.
+  const bestByLesson = new Map();
+  for (const attempt of attempts) {
+    const correct = correctAnswersByLesson[attempt.lessonId];
+    if (!correct || !Array.isArray(attempt.answers)) continue;
+    const score = attempt.answers.reduce((sum, answer, index) =>
+      sum + (answer === correct[index] ? 1 : 0), 0);
+    const previous = bestByLesson.get(attempt.lessonId);
+    if (!previous || score > previous.score) bestByLesson.set(attempt.lessonId, { ...attempt, score });
+  }
+  const bestAttempts = [...bestByLesson.values()];
+  const completed = bestAttempts.length;
+  const totalScore = bestAttempts.reduce((sum, item) => sum + item.score, 0);
+  const maxScore = completed * 3;
+  const percentage = maxScore ? Math.round(totalScore / maxScore * 100) : 0;
+  const weeklyPercentage = Math.round(totalScore / 15 * 100);
+  let level = "في بداية الرحلة";
+  if (percentage >= 85) level = "متمكنة";
+  else if (percentage >= 70) level = "جيدة جدًا";
+  else if (percentage >= 50) level = "نامية";
+  else if (completed) level = "تحتاج إلى تدريب";
+  const badges = [];
+  if (completed >= 1) badges.push("🌷 بداية موفقة");
+  if (completed >= 3) badges.push("📚 محبة التعلم");
+  if (completed === 5) badges.push("🏅 أكملت الأسبوع");
+  if (completed && percentage === 100) badges.push("👑 نجمة التفوق");
+  if (completed === 5 && weeklyPercentage >= 80) badges.push("🏆 بطلة الأسبوع");
+  return { bestAttempts, completed, totalScore, maxScore, percentage, weeklyPercentage, level, badges };
+}
+
 const isConfigured = Boolean(
   firebaseConfig.apiKey &&
   firebaseConfig.apiKey !== "ضع-مفتاح-apiKey-هنا" &&
@@ -210,15 +257,34 @@ if (!isConfigured) {
             heading.textContent = studentData.displayName || "طالبة";
             const summary = document.createElement("p");
             summary.className = "parent-student-summary";
-            const completedLessons = new Set(
-              currentAttempts.map((item) => item.data().lessonId)
-            ).size;
-            summary.textContent = `الدروس المكتملة: ${completedLessons} · المحاولات المسجلة: ${attemptsSnapshot.size}`;
-            card.append(heading, summary);
-
             const attempts = currentAttempts
               .map((item) => ({ id: item.id, ...item.data() }))
               .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+            const progress = summarizeProgress(attempts);
+            summary.textContent = `الدروس المكتملة: ${progress.completed} من 5 · المحاولات: ${attempts.length}`;
+            const metrics = document.createElement("div");
+            metrics.className = "parent-metrics";
+            [
+              [`الدرجة`, `${progress.totalScore} / ${progress.maxScore || 15}`],
+              ["المستوى", progress.level],
+              ["نسبة الإتقان", `${progress.percentage}%`],
+              ["إنجاز الأسبوع", `${progress.weeklyPercentage}%`]
+            ].forEach(([label, value]) => {
+              const metric = document.createElement("div");
+              metric.className = "parent-metric";
+              const strong = document.createElement("strong");
+              strong.textContent = value;
+              const small = document.createElement("small");
+              small.textContent = label;
+              metric.append(strong, small);
+              metrics.append(metric);
+            });
+            const badges = document.createElement("p");
+            badges.className = "parent-badges";
+            badges.textContent = progress.badges.length
+              ? `الأوسمة: ${progress.badges.join(" · ")}`
+              : "الأوسمة: ستظهر مع أول إنجاز.";
+            card.append(heading, summary, metrics, badges);
 
             if (attempts.length === 0) {
               const empty = document.createElement("p");
@@ -239,6 +305,9 @@ if (!isConfigured) {
                 "week1-day5": "الخميس: اختبار الأسبوع"
               };
               summaryLine.textContent = dayLabels[attempt.lessonId] || "نشاط تعليمي";
+              const dayScore = (attempt.answers || []).reduce((sum, answer, index) =>
+                sum + (answer === (correctAnswersByLesson[attempt.lessonId] || [])[index] ? 1 : 0), 0);
+              summaryLine.textContent += ` · الدرجة: ${dayScore}/3`;
               const date = document.createElement("p");
               date.className = "muted";
               date.textContent = attempt.createdAt?.toDate
@@ -291,25 +360,18 @@ if (!isConfigured) {
           collection(db, "students", user.uid, "attempts")
         );
         const attempts = attemptsSnapshot.docs.map((item) => item.data()).filter(isCurrentProgressAttempt);
-        const completedLessons = new Set(attempts.map((item) => item.lessonId)).size;
-        const correctAnswersByLesson = {
-          "week1-day1": [0, 1, 2],
-          "week1-day2": [1, 0, 1],
-          "week1-day3": [0, 1, 1],
-          "week1-day4": [1, 0, 1],
-          "week1-day5": [0, 0, 1]
-        };
-        const earnedStars = attempts.reduce((sum, attempt) => {
-          const correct = correctAnswersByLesson[attempt.lessonId] || [];
-          return sum + (attempt.answers || []).filter(
-            (answer, index) => answer === correct[index]
-          ).length;
-        }, 0);
+        const progress = summarizeProgress(attempts);
+        const completedLessons = progress.completed;
+        const earnedStars = progress.totalScore;
         const publishedLessons = 5;
-        const completionRate = Math.min(
-          100,
-          Math.round((completedLessons / publishedLessons) * 100)
-        );
+        const completionRate = Math.min(100, Math.round((completedLessons / publishedLessons) * 100));
+        const levelElement = document.getElementById("student-level");
+        const scoreElement = document.getElementById("student-score");
+        const badgesElement = document.getElementById("student-badges");
+        if (levelElement) levelElement.textContent = progress.level;
+        if (scoreElement) scoreElement.textContent = `${progress.totalScore} / ${progress.maxScore || 15}`;
+        if (badgesElement) badgesElement.textContent = progress.badges.length ? progress.badges.join(" · ") : "ستحصلين على أول وسام بعد إنجاز درس.";
+
         const completedElement = document.getElementById("completed-lessons");
         const starsElement = document.getElementById("earned-stars");
         const rateElement = document.getElementById("completion-rate");
