@@ -105,3 +105,14 @@ footer small{color:#aa9eaa;font-size:.7rem}
 .lesson-finished h2{margin:8px 0}
 .lesson-finished p{color:#8f828f;font-size:.85rem;line-height:1.9}
 @media(max-width:650px){.lesson-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-question-top{align-items:flex-start;flex-direction:column}}
+
+
+/* لوحة متابعة ولي الأمر */
+.parent-dashboard{margin-top:16px;padding-top:14px;border-top:1px solid #e8dce5;color:#634d63}
+.parent-dashboard>h3{margin:0 0 8px}
+.parent-student-card{margin:12px 0;padding:14px;border:1px solid #eadce5;border-radius:14px;background:#fff}
+.parent-student-card h3{margin:0 0 7px}
+.parent-student-summary{margin:0 0 10px;color:#8f7285;font-size:.8rem}
+.parent-attempt{margin-top:9px;padding:10px;border-radius:11px;background:#fff8fb;font-size:.82rem}
+.parent-attempt summary{cursor:pointer;font-weight:700;color:#8e5875}
+.parent-attempt ol{padding-right:22px;line-height:1.9;color:#6d5c6b}
