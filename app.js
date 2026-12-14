@@ -1,4 +1,4 @@
-// تشغيل الأكاديمية وتسجيل دخول ولي الأمر والتحقق من صلاحياته.
+// تشغيل الأكاديمية وتسجيل دخول ولي الأمر والطالبة والتحقق من الصلاحيات.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import {
   getAuth,
@@ -18,14 +18,23 @@ import {
 import { firebaseConfig } from "./firebase-config.js?v=2";
 
 const status = document.getElementById("connection-status");
-const form = document.getElementById("parent-login-form");
-const emailInput = document.getElementById("parent-email");
-const passwordInput = document.getElementById("parent-password");
-const loginButton = document.getElementById("parent-login-button");
-const message = document.getElementById("login-message");
-const sessionBox = document.getElementById("parent-session");
+const parentForm = document.getElementById("parent-login-form");
+const parentEmailInput = document.getElementById("parent-email");
+const parentPasswordInput = document.getElementById("parent-password");
+const parentLoginButton = document.getElementById("parent-login-button");
+const parentMessage = document.getElementById("login-message");
+const parentSession = document.getElementById("parent-session");
 const parentCheckMessage = document.getElementById("parent-check-message");
-const logoutButton = document.getElementById("parent-logout-button");
+const parentLogoutButton = document.getElementById("parent-logout-button");
+
+const studentForm = document.getElementById("student-login-form");
+const studentUsernameInput = document.getElementById("student-username");
+const studentPasswordInput = document.getElementById("student-password");
+const studentLoginButton = document.getElementById("student-login-button");
+const studentMessage = document.getElementById("student-login-message");
+const studentSession = document.getElementById("student-session");
+const studentWelcome = document.getElementById("student-welcome");
+const studentLogoutButton = document.getElementById("student-logout-button");
 
 const isConfigured = Boolean(
   firebaseConfig.apiKey &&
@@ -36,7 +45,8 @@ const isConfigured = Boolean(
 
 if (!isConfigured) {
   if (status) status.textContent = "الواجهة جاهزة — ننتظر إعداد اتصال Firebase.";
-  if (form) form.hidden = true;
+  if (parentForm) parentForm.hidden = true;
+  if (studentForm) studentForm.hidden = true;
 } else {
   try {
     const app = initializeApp(firebaseConfig);
@@ -45,60 +55,98 @@ if (!isConfigured) {
 
     if (status) status.textContent = "تم تهيئة اتصال Firebase.";
 
-    form?.addEventListener("submit", async (event) => {
+    parentForm?.addEventListener("submit", async (event) => {
       event.preventDefault();
-      message.textContent = "";
-      loginButton.disabled = true;
-      loginButton.textContent = "جارٍ التحقق...";
+      parentMessage.textContent = "";
+      parentLoginButton.disabled = true;
+      parentLoginButton.textContent = "جارٍ التحقق...";
       try {
         await signInWithEmailAndPassword(
           auth,
-          emailInput.value.trim(),
-          passwordInput.value
+          parentEmailInput.value.trim(),
+          parentPasswordInput.value
         );
-        passwordInput.value = "";
-        message.textContent = "تم تسجيل الدخول.";
+        parentPasswordInput.value = "";
+        parentMessage.textContent = "تم تسجيل الدخول.";
       } catch (error) {
-        const messages = {
-          "auth/invalid-credential": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
-          "auth/user-not-found": "لا يوجد حساب بهذا البريد الإلكتروني.",
-          "auth/wrong-password": "كلمة المرور غير صحيحة.",
-          "auth/too-many-requests": "محاولات كثيرة. انتظر قليلًا ثم حاول مجددًا.",
-          "auth/network-request-failed": "تعذر الاتصال. تحقق من الإنترنت وحاول مجددًا."
-        };
-        message.textContent = messages[error.code] || "تعذر تسجيل الدخول. تحقق من البيانات وحاول مجددًا.";
+        parentMessage.textContent = authErrorMessage(error);
       } finally {
-        loginButton.disabled = false;
-        loginButton.textContent = "دخول ولي الأمر";
+        parentLoginButton.disabled = false;
+        parentLoginButton.textContent = "دخول ولي الأمر";
       }
     });
 
-    logoutButton?.addEventListener("click", async () => {
-      await signOut(auth);
-      message.textContent = "تم تسجيل الخروج.";
-    });
+    studentForm?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      studentMessage.textContent = "";
+      studentLoginButton.disabled = true;
+      studentLoginButton.textContent = "جارٍ الدخول...";
+      const username = studentUsernameInput.value.trim().toLowerCase();
 
-    onAuthStateChanged(auth, async (user) => {
-      const signedIn = Boolean(user);
-      form.hidden = signedIn;
-      sessionBox.hidden = !signedIn;
-
-      if (!signedIn) {
-        if (parentCheckMessage) parentCheckMessage.textContent = "";
+      if (!/^[a-z0-9._-]{3,30}$/.test(username)) {
+        studentMessage.textContent = "اكتبي اسم المستخدم بشكل صحيح.";
+        studentLoginButton.disabled = false;
+        studentLoginButton.textContent = "دخول الطالبة";
         return;
       }
 
-      if (parentCheckMessage) {
-        parentCheckMessage.textContent = "جارٍ التحقق من صلاحية ولي الأمر...";
+      try {
+        // اسم المستخدم يقابل البريد الداخلي الذي أُنشئ للحساب في Firebase Authentication.
+        const internalEmail = `${username}@students.jumana-math.invalid`;
+        await signInWithEmailAndPassword(auth, internalEmail, studentPasswordInput.value);
+        studentPasswordInput.value = "";
+        studentMessage.textContent = "تم تسجيل الدخول.";
+      } catch (error) {
+        studentMessage.textContent = authErrorMessage(error);
+      } finally {
+        studentLoginButton.disabled = false;
+        studentLoginButton.textContent = "دخول الطالبة";
+      }
+    });
+
+    const logout = async () => {
+      await signOut(auth);
+      if (parentMessage) parentMessage.textContent = "تم تسجيل الخروج.";
+      if (studentMessage) studentMessage.textContent = "تم تسجيل الخروج.";
+    };
+    parentLogoutButton?.addEventListener("click", logout);
+    studentLogoutButton?.addEventListener("click", logout);
+
+    onAuthStateChanged(auth, async (user) => {
+      const signedIn = Boolean(user);
+      if (parentForm) parentForm.hidden = signedIn;
+      if (studentForm) studentForm.hidden = signedIn;
+      if (parentSession) parentSession.hidden = true;
+      if (studentSession) studentSession.hidden = true;
+
+      if (!signedIn) {
+        if (parentCheckMessage) parentCheckMessage.textContent = "";
+        if (studentWelcome) studentWelcome.textContent = "";
+        return;
       }
 
       try {
-        const parentRef = doc(db, "parents", user.uid);
-        const parentSnapshot = await getDoc(parentRef);
+        // أولًا: نتحقق هل الحساب حساب طالبة، بقراءة ملف UID نفسه فقط.
+        const studentSnapshot = await getDoc(doc(db, "students", user.uid));
+        if (studentSnapshot.exists()) {
+          const studentData = studentSnapshot.data();
+          if (studentSession) studentSession.hidden = false;
+          if (studentWelcome) {
+            studentWelcome.textContent = `أهلًا بك يا ${studentData.displayName || "بطلتنا"}! حسابك جاهز، وستظهر أنشطتك هنا.`;
+          }
+          return;
+        }
 
+        // ثانيًا: إذا لم يكن حساب طالبة، نتحقق من حساب ولي الأمر.
+        if (parentSession) parentSession.hidden = false;
+        if (parentCheckMessage) {
+          parentCheckMessage.textContent = "جارٍ التحقق من صلاحية ولي الأمر...";
+        }
+
+        const parentSnapshot = await getDoc(doc(db, "parents", user.uid));
         if (!parentSnapshot.exists()) {
           parentCheckMessage.textContent =
-            "تم تسجيل الدخول، لكن لم يُعثر على ملف ولي الأمر في قاعدة البيانات.";
+            "تم تسجيل الدخول، لكن لم يُعثر على ملف ولي الأمر أو الطالبة.";
           return;
         }
 
@@ -128,16 +176,31 @@ if (!isConfigured) {
           ? `تم التحقق بنجاح. الطالبات المرتبطات بحسابك: ${studentNames.join("، ")}.`
           : `تم العثور على ${studentsSnapshot.size} ملف طالبة مرتبط بحسابك.`;
       } catch (error) {
-        console.error("Parent permission check failed:", error);
-        parentCheckMessage.textContent =
-          error.code === "permission-denied"
-            ? "تعذر قراءة ملف ولي الأمر بسبب الصلاحيات. راجع نشر قواعد Firestore."
-            : "تعذر إكمال التحقق من قاعدة البيانات. حاول تحديث الصفحة.";
+        console.error("Account permission check failed:", error);
+        const errorText = error.code === "permission-denied"
+          ? "تعذر قراءة الملف بسبب الصلاحيات. راجع قواعد Firestore."
+          : "تعذر إكمال التحقق من قاعدة البيانات. حاول تحديث الصفحة.";
+        if (parentSession && !parentSession.hidden && parentCheckMessage) {
+          parentCheckMessage.textContent = errorText;
+        } else if (studentMessage) {
+          studentMessage.textContent = errorText;
+        }
       }
     });
   } catch (error) {
     console.error("Firebase initialization failed:", error);
     if (status) status.textContent = "تعذر تهيئة الاتصال. راجع إعدادات Firebase.";
-    if (message) message.textContent = "تعذر تشغيل خدمة الدخول حاليًا.";
+    if (parentMessage) parentMessage.textContent = "تعذر تشغيل خدمة الدخول حاليًا.";
   }
+}
+
+function authErrorMessage(error) {
+  const messages = {
+    "auth/invalid-credential": "اسم المستخدم أو كلمة المرور غير صحيحة.",
+    "auth/user-not-found": "لا يوجد حساب بهذا الاسم.",
+    "auth/wrong-password": "كلمة المرور غير صحيحة.",
+    "auth/too-many-requests": "محاولات كثيرة. انتظري قليلًا ثم حاولي مجددًا.",
+    "auth/network-request-failed": "تعذر الاتصال. تحققي من الإنترنت وحاولي مجددًا."
+  };
+  return messages[error.code] || "تعذر تسجيل الدخول. تحققي من البيانات وحاولي مجددًا.";
 }
