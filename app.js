@@ -1,4 +1,4 @@
-// تشغيل الأكاديمية وتسجيل دخول ولي الأمر.
+// تشغيل الأكاديمية وتسجيل دخول ولي الأمر والتحقق من صلاحياته.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import {
   getAuth,
@@ -6,6 +6,11 @@ import {
   onAuthStateChanged,
   signOut
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js?v=2";
 
 const status = document.getElementById("connection-status");
@@ -15,6 +20,7 @@ const passwordInput = document.getElementById("parent-password");
 const loginButton = document.getElementById("parent-login-button");
 const message = document.getElementById("login-message");
 const sessionBox = document.getElementById("parent-session");
+const parentCheckMessage = document.getElementById("parent-check-message");
 const logoutButton = document.getElementById("parent-logout-button");
 
 const isConfigured = Boolean(
@@ -31,8 +37,10 @@ if (!isConfigured) {
   try {
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    const db = getFirestore(app);
 
     if (status) status.textContent = "تم تهيئة اتصال Firebase.";
+
     form?.addEventListener("submit", async (event) => {
       event.preventDefault();
       message.textContent = "";
@@ -66,12 +74,44 @@ if (!isConfigured) {
       message.textContent = "تم تسجيل الخروج.";
     });
 
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, async (user) => {
       const signedIn = Boolean(user);
       form.hidden = signedIn;
       sessionBox.hidden = !signedIn;
-      if (signedIn) {
-        message.textContent = "أنت مسجل الدخول بحساب ولي الأمر.";
+
+      if (!signedIn) {
+        if (parentCheckMessage) parentCheckMessage.textContent = "";
+        return;
+      }
+
+      if (parentCheckMessage) {
+        parentCheckMessage.textContent = "جارٍ التحقق من صلاحية ولي الأمر...";
+      }
+
+      try {
+        const parentRef = doc(db, "parents", user.uid);
+        const parentSnapshot = await getDoc(parentRef);
+
+        if (!parentSnapshot.exists()) {
+          parentCheckMessage.textContent =
+            "تم تسجيل الدخول، لكن لم يُعثر على ملف ولي الأمر في قاعدة البيانات.";
+          return;
+        }
+
+        if (parentSnapshot.data().role !== "parent") {
+          parentCheckMessage.textContent =
+            "تم العثور على الملف، لكن صلاحية ولي الأمر غير معرّفة بشكل صحيح.";
+          return;
+        }
+
+        parentCheckMessage.textContent =
+          "تم التحقق بنجاح: حساب ولي الأمر مرتبط بقاعدة البيانات وصلاحياته صحيحة.";
+      } catch (error) {
+        console.error("Parent permission check failed:", error);
+        parentCheckMessage.textContent =
+          error.code === "permission-denied"
+            ? "تعذر قراءة ملف ولي الأمر بسبب الصلاحيات. راجع نشر قواعد Firestore."
+            : "تعذر إكمال التحقق من قاعدة البيانات. حاول تحديث الصفحة.";
       }
     });
   } catch (error) {
