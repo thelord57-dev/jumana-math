@@ -265,6 +265,47 @@ if (!isConfigured) {
         if (studentWelcome) {
           studentWelcome.textContent = `أهلًا بك يا ${studentData.displayName || "بطلتنا"}! حسابك جاهز، وستظهر أنشطتك هنا.`;
         }
+
+        // تحميل محاولات الطالبة لحساب مؤشرات التقدم من السجلات المحفوظة.
+        const progressNote = document.getElementById("progress-note");
+        if (progressNote) progressNote.textContent = "جارٍ تحميل إنجازاتك...";
+        const attemptsSnapshot = await getDocs(
+          collection(db, "students", user.uid, "attempts")
+        );
+        const attempts = attemptsSnapshot.docs.map((item) => item.data());
+        const completedLessons = new Set(attempts.map((item) => item.lessonId)).size;
+        const correctAnswersByLesson = {
+          "place-value-ones-tens": [0, 1, 2]
+        };
+        const earnedStars = attempts.reduce((sum, attempt) => {
+          const correct = correctAnswersByLesson[attempt.lessonId] || [];
+          return sum + (attempt.answers || []).filter(
+            (answer, index) => answer === correct[index]
+          ).length;
+        }, 0);
+        const publishedLessons = 1;
+        const completionRate = Math.min(
+          100,
+          Math.round((completedLessons / publishedLessons) * 100)
+        );
+        const completedElement = document.getElementById("completed-lessons");
+        const starsElement = document.getElementById("earned-stars");
+        const rateElement = document.getElementById("completion-rate");
+        if (completedElement) completedElement.textContent = String(completedLessons);
+        if (starsElement) starsElement.textContent = String(earnedStars);
+        if (rateElement) rateElement.textContent = `${completionRate}%`;
+        const progressBar = document.querySelector(".progress");
+        const progressFill = document.querySelector(".progress span");
+        if (progressBar) progressBar.setAttribute("aria-valuenow", String(completionRate));
+        if (progressFill) progressFill.style.width = `${completionRate}%`;
+        if (progressNote) {
+          progressNote.textContent = attempts.length
+            ? `آخر إنجاز: ${attempts
+                .map((attempt) => attempt.createdAt?.toDate?.())
+                .filter(Boolean)
+                .sort((a, b) => b - a)[0]?.toLocaleString("ar-SA") || "تم تسجيله بنجاح"}. نسبة الإنجاز محسوبة من الدروس المنشورة حاليًا.`
+            : "لم تسجلي إنجازًا بعد. ابدئي مغامرتك الأولى!";
+        }
         return;
 
       } catch (error) {
