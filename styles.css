@@ -143,3 +143,13 @@ footer small{color:#aa9eaa;font-size:.7rem}
 
 /* إبراز نص السؤال للطفلة */
 #lesson-question-prompt{margin:16px 0;padding:17px 18px;border:1px solid #f0d5e2;border-right:5px solid #d88eae;border-radius:16px;background:linear-gradient(135deg,#fff2f7 0%,#f7f3ff 100%);color:#59445a;font-size:clamp(1.05rem,3.8vw,1.22rem);font-weight:800;line-height:2;text-align:right;box-shadow:0 5px 16px #8b587510}
+
+/* مؤشرات لوحة ولي الأمر والإنجازات */
+.parent-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.parent-metric{display:flex;flex-direction:column;gap:5px;padding:11px;border-radius:12px;background:#fff5f9;text-align:center}
+.parent-metric strong{color:#76516a;font-size:.95rem}
+.parent-metric small{color:#9b8193;font-size:.72rem}
+.parent-badges,.student-badges{padding:11px 13px;border-radius:12px;background:#fff9ed;color:#8c6b37;font-size:.8rem;line-height:1.9}
+.student-score-line{margin:14px 0;color:#8f7285;font-size:.9rem}
+.student-score-line strong{color:#684b63;font-size:1.15rem}
+@media(min-width:600px){.parent-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
