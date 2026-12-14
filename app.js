@@ -177,13 +177,77 @@ if (!isConfigured) {
             return;
           }
 
-          const studentNames = studentsSnapshot.docs
-            .map((studentDoc) => studentDoc.data().displayName)
-            .filter((name) => typeof name === "string" && name.trim());
+          const parentDashboard = document.getElementById("parent-dashboard");
+          const parentStudentsList = document.getElementById("parent-students-list");
+          if (parentDashboard) parentDashboard.hidden = false;
+          if (parentStudentsList) parentStudentsList.replaceChildren();
 
-          parentCheckMessage.textContent = studentNames.length
-            ? `تم التحقق بنجاح. الطالبات المرتبطات بحسابك: ${studentNames.join("، ")}.`
-            : `تم العثور على ${studentsSnapshot.size} ملف طالبة مرتبط بحسابك.`;
+          let totalAttempts = 0;
+          for (const studentDoc of studentsSnapshot.docs) {
+            const studentData = studentDoc.data();
+            const attemptsSnapshot = await getDocs(
+              collection(db, "students", studentDoc.id, "attempts")
+            );
+            totalAttempts += attemptsSnapshot.size;
+
+            const card = document.createElement("article");
+            card.className = "parent-student-card";
+            const heading = document.createElement("h3");
+            heading.textContent = studentData.displayName || "طالبة";
+            const summary = document.createElement("p");
+            summary.className = "parent-student-summary";
+            const completedLessons = new Set(
+              attemptsSnapshot.docs.map((item) => item.data().lessonId)
+            ).size;
+            summary.textContent = `الدروس المكتملة: ${completedLessons} · المحاولات المسجلة: ${attemptsSnapshot.size}`;
+            card.append(heading, summary);
+
+            const attempts = attemptsSnapshot.docs
+              .map((item) => ({ id: item.id, ...item.data() }))
+              .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+
+            if (attempts.length === 0) {
+              const empty = document.createElement("p");
+              empty.className = "muted";
+              empty.textContent = "لم تسجل هذه الطالبة محاولات بعد.";
+              card.append(empty);
+            }
+
+            for (const attempt of attempts) {
+              const detail = document.createElement("details");
+              detail.className = "parent-attempt";
+              const summaryLine = document.createElement("summary");
+              summaryLine.textContent = attempt.lessonId === "place-value-ones-tens"
+                ? "الدرس الأول: الآحاد والعشرات"
+                : "نشاط تعليمي";
+              const date = document.createElement("p");
+              date.className = "muted";
+              date.textContent = attempt.createdAt?.toDate
+                ? attempt.createdAt.toDate().toLocaleString("ar-SA")
+                : "وقت الحفظ غير متاح";
+              const answerList = document.createElement("ol");
+              const prompts = [
+                "تكوين عشرة من 10 آحاد",
+                "تحليل العدد 24 إلى عشرات وآحاد",
+                "تكوين عدد من 3 عشرات و5 آحاد"
+              ];
+              const choices = [
+                ["عشرة واحدة", "آحادان", "مئة واحدة"],
+                ["4 عشرات و2 آحاد", "عشرتان و4 آحاد", "عشرتان و2 آحاد"],
+                ["53", "30", "35"]
+              ];
+              (attempt.answers || []).forEach((answer, index) => {
+                const item = document.createElement("li");
+                item.textContent = `${prompts[index] || "السؤال"}: ${choices[index]?.[answer] ?? "إجابة غير معروفة"}`;
+                answerList.append(item);
+              });
+              detail.append(summaryLine, date, answerList);
+              card.append(detail);
+            }
+            parentStudentsList?.append(card);
+          }
+
+          parentCheckMessage.textContent = `تم التحقق بنجاح. عدد الطالبات: ${studentsSnapshot.size} · إجمالي المحاولات المحفوظة: ${totalAttempts}.`;
           return;
         }
 
