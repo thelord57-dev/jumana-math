@@ -30,3 +30,23 @@ footer p{margin:0 0 9px}
 footer small{color:#aa9eaa;font-size:.7rem}
 @media(max-width:760px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}.day-card:last-child{grid-column:1/-1}.section-top{align-items:flex-start;flex-direction:column}}
 @media(max-width:380px){.page{width:calc(100% - 22px)}.panel,.week{padding:17px}}
+
+.login-panel{margin:0 0 21px;padding:23px;background:#fff;border:1px solid #f1e5ec;border-radius:23px;box-shadow:0 10px 30px #684b630b}
+.login-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.login-card{padding:19px;border:1px solid #f0e6ed;border-radius:18px;background:#fffbfd}
+.login-card h3{margin:0 0 8px;font-size:1.05rem}
+.login-card>p{margin:0 0 16px;color:#8f828f;font-size:.82rem;line-height:1.8}
+.login-card label{display:block;margin:12px 0 7px;color:#6f5c6e;font-size:.8rem;font-weight:700}
+.login-card input{display:block;width:100%;min-height:45px;padding:10px 12px;border:1px solid #eadce5;border-radius:12px;background:#fff;color:#514253;font:inherit;font-size:.85rem;outline:none}
+.login-card input:focus{border-color:#d58bab;box-shadow:0 0 0 3px #f9e5ee}
+.login-card button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;background:#c8789c;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.login-card button:disabled{opacity:.65;cursor:wait}
+.form-message{min-height:22px;margin:10px 0 0;color:#a45177;font-size:.78rem;line-height:1.7}
+.session-box{margin-top:14px;padding:14px;border-radius:13px;background:#f2f8f1;color:#426a48;font-size:.83rem;line-height:1.8}
+.session-box p{margin:5px 0}
+.login-card .secondary-button{background:#8c7b8b}
+.student-login-card{background:#fdfbff}
+.coming-soon{display:inline-block;margin:2px 0 12px;padding:8px 12px;border-radius:999px;background:#f1edff;color:#7865a1;font-size:.78rem;font-weight:800}
+.student-login-card small{display:block;color:#958896;font-size:.75rem;line-height:1.9}
+[hidden]{display:none!important}
+@media(max-width:650px){.login-grid{grid-template-columns:1fr}.login-panel{padding:17px}}
