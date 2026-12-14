@@ -50,3 +50,27 @@ footer small{color:#aa9eaa;font-size:.7rem}
 .student-login-card small{display:block;color:#958896;font-size:.75rem;line-height:1.9}
 [hidden]{display:none!important}
 @media(max-width:650px){.login-grid{grid-template-columns:1fr}.login-panel{padding:17px}}
+
+
+/* واجهة الدخول القابلة للطي */
+.login-details{padding:0;overflow:hidden}
+.login-details[open]{padding:18px}
+.login-summary{display:flex;align-items:center;gap:12px;min-height:76px;padding:15px;list-style:none;cursor:pointer}
+.login-summary::-webkit-details-marker{display:none}
+.login-icon{display:grid;place-items:center;flex:0 0 43px;height:43px;border-radius:14px;background:#f9e8f0;font-size:1.35rem}
+.login-summary-copy{display:flex;flex:1;flex-direction:column;gap:5px}
+.login-summary-copy strong{color:#634d63;font-size:.98rem}
+.login-summary-copy small{color:#958896;font-size:.73rem;line-height:1.6}
+.summary-chevron{color:#b36a8b;font-size:1.4rem;transition:transform .2s}
+.login-details[open] .summary-chevron{transform:rotate(180deg)}
+.login-details[open] .login-summary{padding:0 0 14px}
+.login-details[open] .login-summary-copy small{display:none}
+.student-welcome-panel{margin:0 0 16px;padding:23px;border:1px solid #f1e5ec;border-radius:23px;background:linear-gradient(135deg,#fff 0%,#fff1f7 100%)}
+.student-welcome-panel h2{font-size:1.45rem}
+.student-welcome-panel>p:last-child{margin:10px 0 0;color:#8f828f;font-size:.85rem;line-height:1.8}
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stat-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;border:1px solid #f0e6ed;border-radius:17px;background:#fff;text-align:center}
+.stat-card span{font-size:1.25rem}
+.stat-card strong{color:#684b63;font-size:1.35rem}
+.stat-card small{color:#958896;font-size:.72rem}
+@media(max-width:480px){.stats-grid{gap:8px}.stat-card{padding:13px 5px}.stat-card small{font-size:.65rem}}
