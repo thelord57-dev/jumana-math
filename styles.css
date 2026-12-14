@@ -74,3 +74,5 @@ footer small{color:#aa9eaa;font-size:.7rem}
 .stat-card strong{color:#684b63;font-size:1.35rem}
 .stat-card small{color:#958896;font-size:.72rem}
 @media(max-width:480px){.stats-grid{gap:8px}.stat-card{padding:13px 5px}.stat-card small{font-size:.65rem}}
+
+.dashboard-logout{margin-top:14px;padding:9px 15px;border:1px solid #eadce5;border-radius:11px;background:#fff;color:#8c6b81;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
