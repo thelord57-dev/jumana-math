@@ -22,6 +22,7 @@ const loginPanel = document.querySelector(".login-panel");
 const hero = document.querySelector(".hero");
 const studentDashboard = document.getElementById("student-dashboard");
 const dashboardWelcome = document.getElementById("dashboard-welcome");
+const dashboardLogoutButton = document.getElementById("dashboard-logout-button");
 const parentForm = document.getElementById("parent-login-form");
 const parentEmailInput = document.getElementById("parent-email");
 const parentPasswordInput = document.getElementById("parent-password");
@@ -115,6 +116,7 @@ if (!isConfigured) {
     };
     parentLogoutButton?.addEventListener("click", logout);
     studentLogoutButton?.addEventListener("click", logout);
+    dashboardLogoutButton?.addEventListener("click", logout);
 
     onAuthStateChanged(auth, async (user) => {
       const signedIn = Boolean(user);
