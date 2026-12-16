@@ -94,7 +94,142 @@ const dayPlans = [
  {prompt:"أي تحليل صحيح للعدد  forty".replace("forty","٤٦")+"؟",options:["40 + 6","4 + 60","6 + 4"],correct:0,explain:"46 = 40 + 6."},
  {prompt:"أي العددين أكبر؟ 58 أم 85",options:["58","85","متساويان"],correct:1,explain:"85 أكبر لأن فيه 8 عشرات."}]}
  ]
+},
+
+{
+ id:"week2-day1",day:"الأحد",title:"أكتشف الأنماط العددية",goal:"أتعرف إلى النمط وأحدد القاعدة التي تتكرر.",
+ stages:[
+ {name:"حديقة الأنماط",minutes:3,type:"intro",prompt:"أهلًا بك في حديقة الأنماط! لاحظي كيف تتكرر الألوان والأعداد، ثم اكتشفي القاعدة.",visual:'<div class="adventure-scene"><span>🌷</span><span>🌼</span><span>🌷</span><span>🌼</span></div><p class="visual-caption">وردة، زهرة، وردة، زهرة... ما الشكل التالي؟</p>'},
+ {name:"ما النمط؟",minutes:4,type:"learn",prompt:"النمط ترتيب يتكرر وفق قاعدة. قد تكون القاعدة إضافة العدد نفسه كل مرة، مثل 2، 4، 6، 8؛ نضيف 2 في كل خطوة.",visual:'<div class="pattern-row"><span>٢</span><b>→</b><span>٤</span><b>→</b><span>٦</span><b>→</b><span>٨</span></div><p class="visual-caption">القاعدة: نضيف ٢ كل مرة.</p>',questions:[{prompt:"ما العدد التالي في النمط: 5، 10، 15، ...؟",options:["16","20","25"],correct:1,explain:"نضيف 5 كل مرة، إذن العدد التالي 20."}]},
+ {name:"أكملي السلسلة",minutes:5,type:"practice",prompt:"راقبي الفرق بين كل عدد والذي يليه، ثم اختاري العدد الناقص.",visual:'<div class="game-scene"><span>🔢</span><span>🧩</span><span>✨</span></div>',questions:[
+ {prompt:"3، 6، 9، 12، ...",options:["13","14","15"],correct:2,explain:"نضيف 3، لذلك 12 + 3 = 15."},
+ {prompt:"20، 30، 40، ...",options:["45","50","60"],correct:1,explain:"نضيف عشرة في كل مرة، فالعدد التالي 50."},
+ {prompt:"18، 16، 14، ...",options:["13","12","10"],correct:1,explain:"نطرح 2 في كل مرة، فالعدد التالي 12."}]},
+ {name:"تحدي خبيرة الأنماط",minutes:5,type:"challenge",prompt:"بعض الأنماط تصعد وبعضها ينخفض. اكتشفي القاعدة قبل الإجابة.",visual:'<div class="guardian-scene"><span>🦋</span><span>🔍</span><span>🏅</span></div>',questions:[
+ {prompt:"ما قاعدة النمط 10، 20، 30، 40؟",options:["نضيف 5","نضيف 10","نطرح 10"],correct:1,explain:"كل عدد يزيد عشرة عن العدد السابق."},
+ {prompt:"أكملي: 45، 40، 35، ...",options:["25","30","32"],correct:1,explain:"نطرح 5 كل مرة، إذن 35 - 5 = 30."},
+ {prompt:"أي نمط يزيد بمقدار 2؟",options:["2، 4، 6، 8","1، 3، 6، 10","9، 8، 7، 6"],correct:0,explain:"النمط الأول يزيد بمقدار 2 في كل خطوة."}]},
+ {name:"اختبار صديقة الأنماط",minutes:3,type:"quiz",prompt:"ثلاثة أسئلة لتتأكدي أنك أتقنتِ الأنماط العددية.",visual:'<div class="medal-scene"><span>🏅</span><span>🔢</span><span>🌟</span></div>',questions:[
+ {prompt:"ما العدد التالي: 7، 14، 21، ...؟",options:["27","28","29"],correct:1,explain:"نضيف 7، فيكون العدد التالي 28."},
+ {prompt:"أكملي: 50، 40، 30، ...",options:["25","20","10"],correct:1,explain:"نطرح 10، فالعدد التالي 20."},
+ {prompt:"ما قاعدة النمط 4، 8، 12، 16؟",options:["نضيف 2","نضيف 3","نضيف 4"],correct:2,explain:"نضيف أربعة في كل مرة."}]}
+ ]
+},
+{
+ id:"week2-day2",day:"الاثنين",title:"أعدّ قفزيًا وأقرأ لوحة المئة",goal:"أعدّ بالعشرات والخمسات وأحدد الأعداد على لوحة المئة.",
+ stages:[
+ {name:"لوحة المئة",minutes:3,type:"intro",prompt:"اليوم سنزور لوحة المئة. سنقفز بين الأعداد بدلًا من عدّها واحدًا واحدًا.",visual:'<div class="adventure-scene"><span>🗺️</span><span>💯</span><span>🚀</span></div><p class="visual-caption">القفز بالعشرات يجعل العد أسرع.</p>'},
+ {name:"القفز بالعشرات",minutes:4,type:"learn",prompt:"عندما نبدأ من 10 ونضيف عشرة كل مرة نحصل على 10، 20، 30، 40، 50. رقم الآحاد يبقى صفرًا.",visual:'<div class="pattern-row"><span>١٠</span><b>→</b><span>٢٠</span><b>→</b><span>٣٠</span><b>→</b><span>٤٠</span></div>',questions:[{prompt:"ما العدد الذي يأتي بعد 60 عند العد بالعشرات؟",options:["61","65","70"],correct:2,explain:"بعد 60 بعشرة واحدة نصل إلى 70."}]},
+ {name:"عدّي بالقفز",minutes:5,type:"practice",prompt:"تخيلي أنك تقفزين على لوحة المئة. اختاري العدد الذي تهبطين عليه.",visual:'<div class="game-scene"><span>🦘</span><span>🔟</span><span>💯</span></div>',questions:[
+ {prompt:"5، 10، 15، ...",options:["16","20","25"],correct:1,explain:"نضيف خمسة، فالعدد التالي 20."},
+ {prompt:"30، 40، 50، ...",options:["55","60","70"],correct:1,explain:"نضيف عشرة، فالعدد التالي 60."},
+ {prompt:"ابدئي من 22 واقفزي عشرة واحدة. أين تصلين؟",options:["23","32","42"],correct:1,explain:"22 + 10 = 32."}]},
+ {name:"تحدي القفزات",minutes:5,type:"challenge",prompt:"انتبهي إلى نقطة البداية وعدد القفزات.",visual:'<div class="guardian-scene"><span>🐰</span><span>🎯</span><span>⭐</span></div>',questions:[
+ {prompt:"ابدئي من 15 واقفزي 5، ثم 5. أين تصلين؟",options:["20","25","30"],correct:1,explain:"15 ثم 20 ثم 25."},
+ {prompt:"ما العدد الخامس عند العد بالعشرات بدءًا من 10؟",options:["40","50","60"],correct:1,explain:"10، 20، 30، 40، 50."},
+ {prompt:"أي الأعداد يأتي بين 65 و75 عند القفز بالعشرات؟",options:["66","70","80"],correct:1,explain:"70 يقع بين 65 و75."}]},
+ {name:"اختبار لوحة المئة",minutes:3,type:"quiz",prompt:"اختبار قصير في العد القفزي.",visual:'<div class="medal-scene"><span>🏅</span><span>💯</span><span>🌟</span></div>',questions:[
+ {prompt:"40، 50، 60، ...",options:["65","70","80"],correct:1,explain:"العدد التالي 70."},
+ {prompt:"ما العدد الذي يسبق 35 بخمسة؟",options:["25","30","40"],correct:1,explain:"35 - 5 = 30."},
+ {prompt:"22، 32، 42، ...",options:["43","50","52"],correct:2,explain:"نضيف عشرة، فيكون العدد 52."}]}
+ ]
+},
+{
+ id:"week2-day3",day:"الثلاثاء",title:"أقدّر الكميات",goal:"أستخدم التقدير لأحدد كمية قريبة قبل العد الدقيق.",
+ stages:[
+ {name:"متجر الألعاب",minutes:3,type:"intro",prompt:"في متجر الألعاب نحتاج أحيانًا إلى تقدير عدد الأشياء بسرعة قبل عدّها واحدة واحدة.",visual:'<div class="adventure-scene"><span>🧸</span><span>🛍️</span><span>🔢</span></div>'},
+ {name:"ما معنى التقدير؟",minutes:4,type:"learn",prompt:"التقدير هو تخمين قريب ومعقول للكمية. ننظر إلى المجموعة ونقارنها بمجموعات نعرف عددها، ثم نختار عددًا قريبًا.",visual:'<div class="estimate-scene"><span>🍎 🍎 🍎 🍎 🍎</span><span>🍎 🍎 🍎 🍎 🍎</span><b>حوالي ١٠ تفاحات</b></div>',questions:[{prompt:"إذا رأيت مجموعة فيها نحو 20 قطعة، فأي تقدير مناسب؟",options:["2","20","90"],correct:1,explain:"20 هو التقدير الأقرب للمجموعة."}]},
+ {name:"اختاري التقدير الأقرب",minutes:5,type:"practice",prompt:"لا تحتاجين إلى عدّ كل شيء. اختاري العدد الأقرب لما تصفينه.",visual:'<div class="game-scene"><span>🍇</span><span>🧺</span><span>🔍</span></div>',questions:[
+ {prompt:"مجموعة أكبر قليلًا من 10 وأقل من 20. أي تقدير مناسب؟",options:["15","50","90"],correct:0,explain:"15 تقدير يقع بين 10 و20."},
+ {prompt:"مجموعة قريبة من 30. أي تقدير تختارين؟",options:["3","30","80"],correct:1,explain:"30 هو العدد القريب من الكمية."},
+ {prompt:"هل التقدير يحتاج دائمًا إلى عد كل عنصر؟",options:["نعم","لا"],correct:1,explain:"لا، التقدير يساعدنا على إيجاد كمية قريبة بسرعة."}]},
+ {name:"تحدي المتجر",minutes:5,type:"challenge",prompt:"فكري في حجم المجموعة، ثم اختاري التقدير المعقول.",visual:'<div class="guardian-scene"><span>🛒</span><span>🧠</span><span>🎯</span></div>',questions:[
+ {prompt:"على رف صغير نحو 8 كتب. أي تقدير أقرب؟",options:["10","40","80"],correct:0,explain:"10 قريب من 8."},
+ {prompt:"في صندوق كبير نحو 45 كرة. أي تقدير أقرب؟",options:["5","40","90"],correct:1,explain:"40 أقرب إلى 45 من الخيارات الأخرى."},
+ {prompt:"لديك 19 قلمًا تقريبًا. أي تقدير مناسب؟",options:["20","2","70"],correct:0,explain:"20 أقرب عدد إلى 19."}]},
+ {name:"اختبار التقدير",minutes:3,type:"quiz",prompt:"اختبري قدرتك على اختيار تقدير معقول.",visual:'<div class="medal-scene"><span>🏅</span><span>🧺</span><span>🌟</span></div>',questions:[
+ {prompt:"أي تقدير أقرب إلى 29؟",options:["3","30","90"],correct:1,explain:"30 هو الأقرب إلى 29."},
+ {prompt:"أي تقدير أقرب إلى 51؟",options:["10","50","100"],correct:1,explain:"50 هو الأقرب إلى 51."},
+ {prompt:"التقدير هو:",options:["إجابة قريبة معقولة","عدّ دقيق دائمًا","اختيار عشوائي"],correct:0,explain:"التقدير تخمين قريب ومعقول."}]}
+ ]
+},
+{
+ id:"week2-day4",day:"الأربعاء",title:"أرتّب الأعداد",goal:"أرتب مجموعة أعداد تصاعديًا وتنازليًا.",
+ stages:[
+ {name:"سباق الأعداد",minutes:3,type:"intro",prompt:"الأعداد تستعد لسباق! سنرتبها من الأصغر إلى الأكبر، ثم من الأكبر إلى الأصغر.",visual:'<div class="adventure-scene"><span>🏁</span><span>🔢</span><span>🏃‍♀️</span></div>'},
+ {name:"تصاعدي وتنازلي",minutes:4,type:"learn",prompt:"التصاعدي يعني نبدأ بالأصغر ثم الأكبر. التنازلي يعني نبدأ بالأكبر ثم الأصغر.",visual:'<div class="pattern-row"><span>١٢</span><b>←</b><span>٢٤</span><b>←</b><span>٣٦</span></div><p class="visual-caption">من اليسار إلى اليمين: ترتيب تصاعدي.</p>',questions:[{prompt:"أي ترتيب يبدأ بالأصغر؟",options:["تنازلي","تصاعدي","عشوائي"],correct:1,explain:"الترتيب التصاعدي يبدأ بالأصغر."}]},
+ {name:"رتبي المجموعة",minutes:5,type:"practice",prompt:"قارني العشرات أولًا، ثم رتبي الأعداد.",visual:'<div class="game-scene"><span>🥇</span><span>🥈</span><span>🥉</span></div>',questions:[
+ {prompt:"رتبي 12، 21، 18 تصاعديًا.",options:["12، 18، 21","21، 18، 12","18، 12، 21"],correct:0,explain:"12 أصغر ثم 18 ثم 21."},
+ {prompt:"رتبي 35، 53، 25 تصاعديًا.",options:["53، 35، 25","25، 35، 53","35، 25، 53"],correct:1,explain:"25 ثم 35 ثم 53."},
+ {prompt:"رتبي 40، 10، 30 تنازليًا.",options:["10، 30، 40","30، 40، 10","40، 30، 10"],correct:2,explain:"التنازلي يبدأ بالأكبر: 40 ثم 30 ثم 10."}]},
+ {name:"تحدي قائدة السباق",minutes:5,type:"challenge",prompt:"تأكدي من اتجاه الترتيب قبل اختيار الإجابة.",visual:'<div class="guardian-scene"><span>🏆</span><span>🏁</span><span>👑</span></div>',questions:[
+ {prompt:"أي مجموعة مرتبة تصاعديًا؟",options:["9، 19، 29","29، 19، 9","19، 9، 29"],correct:0,explain:"كل عدد أكبر من الذي قبله."},
+ {prompt:"أي مجموعة مرتبة تنازليًا؟",options:["14، 24، 34","34، 24، 14","24، 34، 14"],correct:1,explain:"نبدأ بـ34 ثم 24 ثم 14."},
+ {prompt:"ما العدد الأوسط بعد ترتيب 17، 71، 27 تصاعديًا؟",options:["17","27","71"],correct:1,explain:"الترتيب 17، 27، 71، والعدد الأوسط 27."}]},
+ {name:"اختبار الترتيب",minutes:3,type:"quiz",prompt:"ثلاثة أسئلة لإنهاء مغامرة الترتيب.",visual:'<div class="medal-scene"><span>🏅</span><span>🔢</span><span>🌟</span></div>',questions:[
+ {prompt:"رتبي 22، 12، 32 تصاعديًا.",options:["12، 22، 32","32، 22، 12","22، 12، 32"],correct:0,explain:"12 ثم 22 ثم 32."},
+ {prompt:"رتبي 8، 80، 18 تصاعديًا.",options:["80، 18، 8","8، 18، 80","18، 8، 80"],correct:1,explain:"8 أصغر من 18، و18 أصغر من 80."},
+ {prompt:"الترتيب التنازلي يبدأ من:",options:["الأصغر","الأكبر","الصفر دائمًا"],correct:1,explain:"التنازلي يبدأ بالأكبر."}]}
+ ]
+},
+{
+ id:"week2-day5",day:"الخميس",title:"أقارن الأعداد وأستخدم الرموز",goal:"أقارن الأعداد وأستخدم أكبر من وأصغر من ويساوي.",
+ stages:[
+ {name:"ميزان المقارنة",minutes:3,type:"intro",prompt:"في مدينة المقارنة يوجد ميزان يساعدنا على معرفة العدد الأكبر والعدد الأصغر.",visual:'<div class="adventure-scene"><span>⚖️</span><span>🔢</span><span>✨</span></div>'},
+ {name:"الرموز الثلاثة",minutes:4,type:"learn",prompt:"نستخدم الرمز > بمعنى أكبر من، والرمز < بمعنى أصغر من، والرمز = بمعنى يساوي. ابدئي بمقارنة العشرات.",visual:'<div class="symbol-row"><span>٣٥</span><b> &gt; </b><span>٢٨</span><b> · </b><span>١٢</span><b> = </b><span>١٢</span></div>',questions:[{prompt:"أي رمز نضع بين 45 و32؟",options:["<",">","="],correct:1,explain:"45 أكبر من 32، لذلك نستخدم >."}]},
+ {name:"اختاري الرمز",minutes:5,type:"practice",prompt:"قارني العددين ثم اختاري الرمز المناسب.",visual:'<div class="game-scene"><span>⚖️</span><span>🔎</span><span>🧮</span></div>',questions:[
+ {prompt:"18 __ 21",options:[">","<","="],correct:1,explain:"18 أصغر من 21."},
+ {prompt:"67 __ 45",options:[">","<","="],correct:0,explain:"67 أكبر من 45."},
+ {prompt:"30 __ 30",options:[">","<","="],correct:2,explain:"العددان متساويان."}]},
+ {name:"تحدي ميزان الأعداد",minutes:5,type:"challenge",prompt:"بعض الأعداد متقاربة؛ ركزي على العشرات ثم الآحاد.",visual:'<div class="guardian-scene"><span>🦉</span><span>⚖️</span><span>🎯</span></div>',questions:[
+ {prompt:"54 __ 59",options:[">","<","="],correct:1,explain:"العشرات متساوية، و4 آحاد أقل من 9 آحاد."},
+ {prompt:"80 __ 8",options:[">","<","="],correct:0,explain:"80 فيه 8 عشرات، وهو أكبر من 8 آحاد."},
+ {prompt:"42 __ 42",options:[">","<","="],correct:2,explain:"العددان متساويان."}]},
+ {name:"اختبار الرموز",minutes:3,type:"quiz",prompt:"أجيبي عن الأسئلة الثلاثة لتحصلي على وسام المقارنة.",visual:'<div class="medal-scene"><span>🏅</span><span>⚖️</span><span>🌟</span></div>',questions:[
+ {prompt:"29 __ 31",options:[">","<","="],correct:1,explain:"29 أصغر من 31."},
+ {prompt:"76 __ 67",options:[">","<","="],correct:0,explain:"76 أكبر من 67."},
+ {prompt:"55 __ 55",options:[">","<","="],correct:2,explain:"العددان متساويان."}]}
+ ]
+},
+{
+ id:"week2-day6",day:"الجمعة",title:"مراجعة ممتعة: رحلة الأعداد",goal:"أراجع الأنماط والعد القفزي والتقدير والترتيب والمقارنة.",
+ stages:[
+ {name:"خريطة الكنز",minutes:3,type:"intro",prompt:"وصلتِ إلى خريطة الكنز! ستجمعين المفاتيح من مهارات الأسبوع كله.",visual:'<div class="adventure-scene"><span>🗺️</span><span>🗝️</span><span>💎</span></div>'},
+ {name:"محطة الأنماط والعد",minutes:4,type:"learn",prompt:"تذكري: اكتشفي القاعدة في النمط، واقفزي بالخمسة أو العشرة لتعدّي بسرعة.",visual:'<div class="pattern-row"><span>١٠</span><b>→</b><span>١٥</span><b>→</b><span>٢٠</span></div>',questions:[{prompt:"ما العدد التالي: 25، 30، 35؟",options:["36","40","45"],correct:1,explain:"نضيف خمسة، فالعدد التالي 40."}]},
+ {name:"محطة الترتيب والتقدير",minutes:5,type:"practice",prompt:"اختاري الإجابة التي تجمع بين التفكير الدقيق والتقدير المعقول.",visual:'<div class="game-scene"><span>📚</span><span>🧺</span><span>🔢</span></div>',questions:[
+ {prompt:"رتبي 14، 41، 24 تصاعديًا.",options:["14، 24، 41","41، 24، 14","24، 14، 41"],correct:0,explain:"14 ثم 24 ثم 41."},
+ {prompt:"أي عدد أقرب إلى 49؟",options:["10","50","90"],correct:1,explain:"50 يبعد واحدًا فقط عن 49."},
+ {prompt:"ما العدد التالي: 30، 40، 50؟",options:["55","60","70"],correct:1,explain:"نضيف عشرة، فالعدد التالي 60."}]},
+ {name:"تحدي الكنز",minutes:5,type:"challenge",prompt:"أنت قريبة من الكنز! أجيبي عن كل تحدٍّ بهدوء.",visual:'<div class="guardian-scene"><span>🦉</span><span>💎</span><span>🔐</span></div>',questions:[
+ {prompt:"أي رمز صحيح: 38 __ 83؟",options:[">","<","="],correct:1,explain:"38 أصغر من 83."},
+ {prompt:"أكملي: 9، 18، 27، ...",options:["30","36","37"],correct:1,explain:"نضيف 9، فالعدد التالي 36."},
+ {prompt:"رتبي 60، 6، 16 تنازليًا.",options:["6، 16، 60","60، 16، 6","16، 60، 6"],correct:1,explain:"60 أكبر ثم 16 ثم 6."}]},
+ {name:"اختبار مراجعة الأسبوع",minutes:3,type:"quiz",prompt:"اختبار المراجعة: اجمعي ثلاث نجوم جديدة.",visual:'<div class="medal-scene"><span>🏅</span><span>💎</span><span>🌟</span></div>',questions:[
+ {prompt:"أكملي: 12، 22، 32، ...",options:["40","42","52"],correct:1,explain:"نضيف عشرة، فالعدد التالي 42."},
+ {prompt:"أي ترتيب تصاعدي صحيح؟",options:["45، 35، 25","25، 35، 45","35، 25، 45"],correct:1,explain:"نبدأ بالأصغر 25."},
+ {prompt:"أي رمز صحيح: 71 __ 17؟",options:["<",">","="],correct:1,explain:"71 أكبر من 17."}]}
+ ]
+},
+{
+ id:"week2-day7",day:"السبت",title:"اختبار الأسبوع الثاني والاحتفال",goal:"أثبت ما تعلمته في مهارات الأعداد حتى 100.",
+ stages:[
+ {name:"استعدي للاحتفال",minutes:3,type:"intro",prompt:"هذا يوم إنجازك! راجعي القواعد وخذي وقتك في قراءة كل سؤال.",visual:'<div class="adventure-scene"><span>🎉</span><span>👑</span><span>🏆</span></div>'},
+ {name:"مراجعة القواعد",minutes:4,type:"learn",prompt:"النمط له قاعدة، والتقدير عدد قريب، والترتيب التصاعدي من الأصغر للأكبر، والمقارنة بالرموز > و< و=.",visual:'<div class="pattern-row"><span>٢٥</span><b> &lt; </b><span>٥٢</span><b> · </b><span>٣٠</span><b> = </b><span>٣٠</span></div>',questions:[{prompt:"ما معنى الترتيب التصاعدي؟",options:["من الأكبر للأصغر","من الأصغر للأكبر","ترتيب عشوائي"],correct:1,explain:"التصاعدي يبدأ بالأصغر ويتجه للأكبر."}]},
+ {name:"تدريب الاستعداد",minutes:5,type:"practice",prompt:"هذه أسئلة تدريبية قبل اختبار الأسبوع.",visual:'<div class="game-scene"><span>📝</span><span>💡</span><span>⭐</span></div>',questions:[
+ {prompt:"أكملي: 15، 20، 25، ...",options:["28","30","35"],correct:1,explain:"نضيف خمسة، فالعدد التالي 30."},
+ {prompt:"أي عدد أقرب إلى 68؟",options:["60","30","90"],correct:0,explain:"60 يبعد 8، وهو الأقرب."},
+ {prompt:"أي رمز صحيح: 44 __ 44؟",options:[">","<","="],correct:2,explain:"العددان متساويان."}]},
+ {name:"تحدي النجمة الذهبية",minutes:5,type:"challenge",prompt:"ثلاثة تحديات أخيرة. أنت تستطيعين!",visual:'<div class="guardian-scene"><span>🦋</span><span>👑</span><span>🌟</span></div>',questions:[
+ {prompt:"رتبي 19، 91، 29 تصاعديًا.",options:["19، 29، 91","91، 29، 19","29، 19، 91"],correct:0,explain:"19 ثم 29 ثم 91."},
+ {prompt:"أكملي: 70، 60، 50، ...",options:["45","40","30"],correct:1,explain:"نطرح عشرة، فالعدد التالي 40."},
+ {prompt:"أي عدد يساوي 5 عشرات و3 آحاد؟",options:["35","53","503"],correct:1,explain:"5 عشرات = 50، ومع 3 آحاد يصبح 53."}]},
+ {name:"اختبار الأسبوع الثاني",minutes:3,type:"quiz",prompt:"اختبارك النهائي لهذا الأسبوع. بالتوفيق يا بطلة!",visual:'<div class="medal-scene"><span>🏆</span><span>🎖️</span><span>🌟</span></div>',questions:[
+ {prompt:"ما العدد التالي: 6، 12، 18، ...؟",options:["22","24","26"],correct:1,explain:"نضيف 6، فالعدد التالي 24."},
+ {prompt:"أي ترتيب تنازلي صحيح؟",options:["12، 22، 32","32، 22، 12","22، 32، 12"],correct:1,explain:"التنازلي يبدأ بالأكبر."},
+ {prompt:"أي رمز صحيح: 58 __ 85؟",options:[">","<","="],correct:1,explain:"58 أصغر من 85."}]}
+ ]
 }
+
 ];
 let activeDay=dayPlans[0],stages=activeDay.stages,currentStage=0,currentQuestion=0,answeredCorrectly=false,answers=[];
 const weekButton=document.getElementById("lesson-week-button"),weekSection=document.querySelector(".week");
