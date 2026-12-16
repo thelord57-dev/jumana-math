@@ -51,20 +51,34 @@ const isCurrentProgressAttempt = (attempt) => {
 };
 
 
-// مفاتيح الإجابات الصحيحة لاختبارات الأيام الخمسة.
+// مفاتيح الإجابات الصحيحة لاختبارات الأيام المنشورة.
 const correctAnswersByLesson = {
   "week1-day1": [0, 1, 2],
   "week1-day2": [1, 0, 1],
   "week1-day3": [0, 1, 1],
   "week1-day4": [1, 0, 1],
-  "week1-day5": [0, 0, 1]
+  "week1-day5": [0, 0, 1],
+  "week2-day1": [1, 1, 2],
+  "week2-day2": [1, 1, 2],
+  "week2-day3": [1, 0, 0],
+  "week2-day4": [0, 1, 2],
+  "week2-day5": [1, 0, 2],
+  "week2-day6": [1, 1, 1],
+  "week2-day7": [1, 1, 1]
 };
 const lessonTitles = {
   "week1-day1": "الأحد: الآحاد والعشرات",
   "week1-day2": "الاثنين: تكوين الأعداد",
   "week1-day3": "الثلاثاء: تفكيك الأعداد",
   "week1-day4": "الأربعاء: قراءة ومقارنة الأعداد",
-  "week1-day5": "الخميس: اختبار الأسبوع"
+  "week1-day5": "الخميس: اختبار الأسبوع",
+  "week2-day1": "الأحد: الأنماط العددية",
+  "week2-day2": "الاثنين: العد القفزي",
+  "week2-day3": "الثلاثاء: تقدير الكميات",
+  "week2-day4": "الأربعاء: ترتيب الأعداد",
+  "week2-day5": "الخميس: مقارنة الأعداد",
+  "week2-day6": "الجمعة: مراجعة الأعداد",
+  "week2-day7": "السبت: اختبار الأسبوع الثاني"
 };
 function renderDayCompletion(attempts = []) {
   const completedIds = new Set(
@@ -118,9 +132,10 @@ function summarizeProgress(attempts) {
   const badges = [];
   if (completed >= 1) badges.push("🌷 بداية موفقة");
   if (completed >= 3) badges.push("📚 محبة التعلم");
-  if (completed === 5) badges.push("🏅 أكملت الأسبوع");
+  if (completed === 5) badges.push("🏅 أكملت الأسبوع الأول");
+  if (completed === 12) badges.push("🌈 أكملت أول 12 يومًا");
   if (completed && percentage === 100) badges.push("👑 نجمة التفوق");
-  if (completed === 5 && weeklyPercentage >= 80) badges.push("🏆 بطلة الأسبوع");
+  if (completed === 5 && weeklyPercentage >= 80) badges.push("🏆 بطلة الأسبوع الأول");
   return { bestAttempts, completed, totalScore, maxScore, percentage, weeklyPercentage, level, badges };
 }
 
@@ -159,6 +174,7 @@ if (!isConfigured) {
     window.saveJumanaLessonAttempt = async ({ lessonId, answers }) => {
       const activeUser = auth.currentUser;
       if (!activeUser) throw new Error("يجب تسجيل الدخول أولًا.");
+      if (!Object.hasOwn(correctAnswersByLesson, lessonId)) throw new Error("هذا اليوم غير منشور بعد.");
       if (!Array.isArray(answers) || answers.length !== 3 ||
           answers.some((answer) => !Number.isInteger(answer) || answer < 0 || answer > 2)) {
         throw new Error("بيانات الإجابات غير مكتملة.");
