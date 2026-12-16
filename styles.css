@@ -160,3 +160,11 @@ footer small{color:#aa9eaa;font-size:.7rem}
 .day-card.is-completed{border-color:#b9ddc5;background:#f7fcf8}
 .day-card.is-completed .day-status{background:#e2f4e8;color:#237442}
 .day-card.is-completed .secondary-button{background:#edf7f0;color:#276b40;border-color:#c9e5d1}
+
+/* وسائل الاستماع والأنشطة المرئية للأسبوع الثاني */
+.speak-button{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:10px 14px;border:1px solid #e8c9d9;border-radius:12px;background:#fff4f8;color:#9b5277;font:inherit;font-size:.82rem;font-weight:800;cursor:pointer}
+.pattern-row,.symbol-row{display:flex;align-items:center;justify-content:center;gap:clamp(7px,2vw,18px);flex-wrap:wrap;padding:16px}
+.pattern-row span,.symbol-row span{display:grid;place-items:center;min-width:42px;min-height:42px;padding:8px;border-radius:12px;background:#f4efff;color:#66528e;font-size:1.15rem;font-weight:800}
+.pattern-row b,.symbol-row b{color:#bd7194;font-size:1.2rem}
+.estimate-scene{display:flex;flex-direction:column;align-items:center;gap:12px;padding:15px;color:#76516a;font-size:1.1rem}
+.estimate-scene b{padding:8px 14px;border-radius:12px;background:#fff0d8;color:#8b6b34;font-size:.9rem}
