@@ -66,6 +66,33 @@ const lessonTitles = {
   "week1-day4": "الأربعاء: قراءة ومقارنة الأعداد",
   "week1-day5": "الخميس: اختبار الأسبوع"
 };
+function renderDayCompletion(attempts = []) {
+  const completedIds = new Set(
+    attempts
+      .filter(isCurrentProgressAttempt)
+      .map((attempt) => attempt.lessonId)
+      .filter((lessonId) => Object.hasOwn(lessonTitles, lessonId))
+  );
+  document.querySelectorAll(".day-card [data-week-day]").forEach((button) => {
+    const lessonId = button.dataset.weekDay;
+    const card = button.closest(".day-card");
+    if (!card || !Object.hasOwn(lessonTitles, lessonId)) return;
+    const completed = completedIds.has(lessonId);
+    card.classList.toggle("is-completed", completed);
+    let statusBadge = card.querySelector(".day-status");
+    if (!statusBadge) {
+      statusBadge = document.createElement("span");
+      statusBadge.className = "day-status";
+      card.querySelector(".day")?.insertAdjacentElement("afterend", statusBadge);
+    }
+    statusBadge.textContent = completed ? "مكتمل ✓" : "جديد";
+    statusBadge.setAttribute("aria-label", completed ? "تم إكمال هذا اليوم" : "لم يكتمل هذا اليوم بعد");
+    button.textContent = completed
+      ? `إعادة ${lessonId === "week1-day5" ? "الاختبار" : "الدرس"}`
+      : lessonId === "week1-day5" ? "ابدئي اختبار الخميس" : `ابدئي درس ${lessonTitles[lessonId].split(":")[0]}`;
+  });
+}
+
 function summarizeProgress(attempts) {
   // نحتسب أفضل نتيجة محفوظة لكل يوم، فلا تتضخم الدرجات بسبب إعادة النشاط.
   const bestByLesson = new Map();
@@ -113,6 +140,20 @@ if (!isConfigured) {
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+
+    // تحديث شارات الأيام فور حفظ الاختبار، دون الحاجة إلى تسجيل الخروج.
+    window.addEventListener("jumana-day-completed", (event) => {
+      const lessonId = event.detail?.lessonId;
+      if (!Object.hasOwn(lessonTitles, lessonId)) return;
+      const current = [...document.querySelectorAll(".day-card [data-week-day]")]
+        .map((button) => button.dataset.weekDay === lessonId
+          ? { lessonId, createdAt: { toDate: () => new Date() } }
+          : null)
+        .filter(Boolean);
+      const existing = [...document.querySelectorAll(".day-card.is-completed [data-week-day]")]
+        .map((button) => ({ lessonId: button.dataset.weekDay, createdAt: { toDate: () => new Date() } }));
+      renderDayCompletion([...existing, ...current]);
+    });
 
     // تحفظ المحاولة تحت ملف الطالبة المسجل دخولها فقط.
     window.saveJumanaLessonAttempt = async ({ lessonId, answers }) => {
@@ -260,7 +301,8 @@ if (!isConfigured) {
             const attempts = currentAttempts
               .map((item) => ({ id: item.id, ...item.data() }))
               .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-            const progress = summarizeProgress(attempts);
+            renderDayCompletion(attempts);
+        const progress = summarizeProgress(attempts);
             summary.textContent = `الدروس المكتملة: ${progress.completed} من 5 · المحاولات: ${attempts.length}`;
             const metrics = document.createElement("div");
             metrics.className = "parent-metrics";
