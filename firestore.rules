@@ -44,7 +44,7 @@ service cloud.firestore {
           && request.resource.data.keys().hasAll(['studentUid', 'lessonId', 'answers', 'createdAt'])
           && request.resource.data.keys().hasOnly(['studentUid', 'lessonId', 'answers', 'createdAt'])
           && request.resource.data.studentUid == studentUid
-          && request.resource.data.lessonId in ['week1-day1', 'week1-day2', 'week1-day3', 'week1-day4', 'week1-day5', 'week2-day1', 'week2-day2', 'week2-day3', 'week2-day4', 'week2-day5', 'week2-day6', 'week2-day7']
+          && request.resource.data.lessonId in ['week1-day1', 'week1-day2', 'week1-day3', 'week1-day4', 'week1-day5', 'week2-day1', 'week2-day2', 'week2-day3', 'week2-day4', 'week2-day5', 'week2-day6', 'week2-day7', 'week3-day1', 'week3-day2', 'week3-day3', 'week3-day4', 'week3-day5', 'week3-day6', 'week3-day7', 'week4-day1', 'week4-day2', 'week4-day3', 'week4-day4', 'week4-day5', 'week4-day6', 'week4-day7', 'week5-day1', 'week5-day2', 'week5-day3', 'week5-day4', 'week5-day5', 'week5-day6', 'week5-day7', 'week6-day1', 'week6-day2', 'week6-day3', 'week6-day4', 'week6-day5', 'week6-day6', 'week6-day7']
           && request.resource.data.answers is list
           && request.resource.data.answers.size() == 3
           && request.resource.data.answers[0] is int
