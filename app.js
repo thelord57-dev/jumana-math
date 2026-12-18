@@ -453,7 +453,7 @@ if (!isConfigured) {
               (attempt.answers || []).forEach((answer, index) => {
                 const item = document.createElement("li");
                 const entry = promptsAndChoices[index];
-                item.textContent = `${entry?.[0] || "الإجابة المختارة"}: ${entry?.[1]?.[answer] ?? `الخيار ${answer + 1}`}}`;
+                item.textContent = `${entry?.[0] || "الإجابة المختارة"}: ${entry?.[1]?.[answer] ?? `الخيار ${answer + 1}`}`;
                 answerList.append(item);
               });
               detail.append(summaryLine, date, answerList);
