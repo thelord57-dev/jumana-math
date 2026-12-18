@@ -157,9 +157,10 @@ function renderDayCompletion(attempts = []) {
     }
     statusBadge.textContent = completed ? "مكتمل ✓" : "جديد";
     statusBadge.setAttribute("aria-label", completed ? "تم إكمال هذا اليوم" : "لم يكتمل هذا اليوم بعد");
+    const isWeeklyTest = lessonId === "week1-day5" || /-day7$/.test(lessonId);
     button.textContent = completed
-      ? `إعادة ${lessonId === "week1-day5" ? "الاختبار" : "الدرس"}`
-      : lessonId === "week1-day5" ? "ابدئي اختبار الخميس" : `ابدئي درس ${lessonTitles[lessonId].split(":")[0]}`;
+      ? (isWeeklyTest ? "إعادة الاختبار" : "إعادة الدرس")
+      : (isWeeklyTest ? "ابدئي اختبار الأسبوع" : `ابدئي درس ${lessonTitles[lessonId].split(":")[0]}`);
   });
 }
 
@@ -179,7 +180,15 @@ function summarizeProgress(attempts) {
   const totalScore = bestAttempts.reduce((sum, item) => sum + item.score, 0);
   const maxScore = completed * 3;
   const percentage = maxScore ? Math.round(totalScore / maxScore * 100) : 0;
-  const weeklyPercentage = Math.round(totalScore / 15 * 100);
+  const latestWeek = bestAttempts.reduce((latest, item) => {
+    const weekNumber = Number(item.lessonId.match(/^week(\\d+)-/)?.[1] || 0);
+    return Math.max(latest, weekNumber);
+  }, 0);
+  const latestWeekAttempts = bestAttempts.filter(item => item.lessonId.startsWith(`week${latestWeek}-`));
+  const latestWeekScore = latestWeekAttempts.reduce((sum, item) => sum + item.score, 0);
+  const weeklyPercentage = latestWeekAttempts.length
+    ? Math.round(latestWeekScore / (latestWeekAttempts.length * 3) * 100)
+    : 0;
   let level = "في بداية الرحلة";
   if (percentage >= 85) level = "متمكنة";
   else if (percentage >= 70) level = "جيدة جدًا";
@@ -387,7 +396,7 @@ if (!isConfigured) {
               [`الدرجة`, `${progress.totalScore} / ${progress.maxScore || 15}`],
               ["المستوى", progress.level],
               ["نسبة الإتقان", `${progress.percentage}%`],
-              ["إنجاز الأسبوع", `${progress.weeklyPercentage}%`]
+              ["إتقان آخر أسبوع", `${progress.weeklyPercentage}%`]
             ].forEach(([label, value]) => {
               const metric = document.createElement("div");
               metric.className = "parent-metric";
