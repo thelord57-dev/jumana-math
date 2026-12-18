@@ -64,7 +64,35 @@ const correctAnswersByLesson = {
   "week2-day4": [0, 1, 0],
   "week2-day5": [1, 0, 2],
   "week2-day6": [1, 1, 1],
-  "week2-day7": [1, 1, 1]
+  "week2-day7": [1, 1, 1],
+  "week3-day1": [1, 1, 1],
+  "week3-day2": [1, 1, 1],
+  "week3-day3": [1, 1, 1],
+  "week3-day4": [1, 1, 1],
+  "week3-day5": [1, 1, 1],
+  "week3-day6": [1, 1, 1],
+  "week3-day7": [1, 1, 1],
+  "week4-day1": [1, 1, 1],
+  "week4-day2": [1, 1, 1],
+  "week4-day3": [1, 1, 1],
+  "week4-day4": [1, 1, 1],
+  "week4-day5": [1, 1, 1],
+  "week4-day6": [1, 1, 1],
+  "week4-day7": [1, 1, 1],
+  "week5-day1": [1, 1, 1],
+  "week5-day2": [1, 1, 1],
+  "week5-day3": [1, 1, 1],
+  "week5-day4": [1, 1, 1],
+  "week5-day5": [1, 1, 1],
+  "week5-day6": [1, 1, 1],
+  "week5-day7": [1, 1, 1],
+  "week6-day1": [1, 1, 0],
+  "week6-day2": [1, 1, 1],
+  "week6-day3": [1, 0, 1],
+  "week6-day4": [1, 1, 1],
+  "week6-day5": [1, 1, 0],
+  "week6-day6": [1, 1, 0],
+  "week6-day7": [1, 1, 1]
 };
 const lessonTitles = {
   "week1-day1": "الأحد: الآحاد والعشرات",
@@ -78,7 +106,35 @@ const lessonTitles = {
   "week2-day4": "الأربعاء: ترتيب الأعداد",
   "week2-day5": "الخميس: مقارنة الأعداد",
   "week2-day6": "الجمعة: مراجعة الأعداد",
-  "week2-day7": "السبت: اختبار الأسبوع الثاني"
+  "week2-day7": "السبت: اختبار الأسبوع الثاني",
+  "week3-day1": "الأحد: أفهم معنى الجمع",
+  "week3-day2": "الاثنين: أجمع بالعد إلى الأمام",
+  "week3-day3": "الثلاثاء: أتعلم حقائق الضعف",
+  "week3-day4": "الأربعاء: أستخدم شبه الضعف",
+  "week3-day5": "الخميس: أكوّن عشرة لأجمع",
+  "week3-day6": "الجمعة: أحل مسائل الجمع",
+  "week3-day7": "السبت: مراجعة الجمع واختبار الأسبوع",
+  "week4-day1": "الأحد: أجمع العشرات",
+  "week4-day2": "الاثنين: أجمع عددًا من رقمين وآخر من رقم واحد",
+  "week4-day3": "الثلاثاء: أجمع عددين من رقمين دون إعادة التجميع",
+  "week4-day4": "الأربعاء: أعيد التجميع في الجمع",
+  "week4-day5": "الخميس: أجمع عددين مع إعادة التجميع",
+  "week4-day6": "الجمعة: أحل مسائل الجمع ذات الرقمين",
+  "week4-day7": "السبت: اختبار الجمع للأسبوع الرابع",
+  "week5-day1": "الأحد: أفهم معنى الطرح",
+  "week5-day2": "الاثنين: أطرح بالعد إلى الخلف",
+  "week5-day3": "الثلاثاء: أطرح العشرات الكاملة",
+  "week5-day4": "الأربعاء: أربط الجمع بالطرح",
+  "week5-day5": "الخميس: أطرح عددين من رقمين دون إعادة التجميع",
+  "week5-day6": "الجمعة: أعيد التجميع في الطرح",
+  "week5-day7": "السبت: مراجعة الطرح واختبار الأسبوع",
+  "week6-day1": "الأحد: أصنف البيانات في مجموعات",
+  "week6-day2": "الاثنين: أستخدم علامات العد",
+  "week6-day3": "الثلاثاء: أقرأ جدول البيانات",
+  "week6-day4": "الأربعاء: أمثل البيانات بالصور",
+  "week6-day5": "الخميس: أقارن البيانات وأستنتج",
+  "week6-day6": "الجمعة: أحل أسئلة من البيانات",
+  "week6-day7": "السبت: مشروع البيانات واختبار الأسبوع"
 };
 function renderDayCompletion(attempts = []) {
   const completedIds = new Set(
@@ -132,10 +188,10 @@ function summarizeProgress(attempts) {
   const badges = [];
   if (completed >= 1) badges.push("🌷 بداية موفقة");
   if (completed >= 3) badges.push("📚 محبة التعلم");
-  if (completed === 5) badges.push("🏅 أكملت الأسبوع الأول");
-  if (completed === 12) badges.push("🌈 أكملت أول 12 يومًا");
+  if (completed >= 5) badges.push("🏅 إنجاز متواصل");
+  if (completed >= 12) badges.push("🌈 أكملت أول 12 يومًا");
   if (completed && percentage === 100) badges.push("👑 نجمة التفوق");
-  if (completed === 5 && weeklyPercentage >= 80) badges.push("🏆 بطلة الأسبوع الأول");
+  if (completed >= 5 && percentage >= 80) badges.push("🏆 بطلة الرياضيات");
   return { bestAttempts, completed, totalScore, maxScore, percentage, weeklyPercentage, level, badges };
 }
 
@@ -421,7 +477,7 @@ if (!isConfigured) {
         const progress = summarizeProgress(attempts);
         const completedLessons = progress.completed;
         const earnedStars = progress.totalScore;
-        const publishedLessons = 5;
+        const publishedLessons = 40;
         const completionRate = Math.min(100, Math.round((completedLessons / publishedLessons) * 100));
         const levelElement = document.getElementById("student-level");
         const scoreElement = document.getElementById("student-score");
@@ -445,7 +501,7 @@ if (!isConfigured) {
             ? `آخر إنجاز: ${attempts
                 .map((attempt) => attempt.createdAt?.toDate?.())
                 .filter(Boolean)
-                .sort((a, b) => b - a)[0]?.toLocaleString("ar-SA") || "تم تسجيله بنجاح"}. نسبة الإنجاز محسوبة من الدروس المنشورة حاليًا.`
+                .sort((a, b) => b - a)[0]?.toLocaleString("ar-SA") || "تم تسجيله بنجاح"}. نسبة الإنجاز محسوبة من الأيام المنشورة حاليًا.`
             : "لم تسجلي إنجازًا بعد. ابدئي مغامرتك الأولى!";
         }
         return;
