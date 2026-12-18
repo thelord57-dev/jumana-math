@@ -216,14 +216,19 @@ if (!isConfigured) {
     window.addEventListener("jumana-day-completed", (event) => {
       const lessonId = event.detail?.lessonId;
       if (!Object.hasOwn(lessonTitles, lessonId)) return;
-      const current = [...document.querySelectorAll(".day-card [data-week-day]")]
-        .map((button) => button.dataset.weekDay === lessonId
-          ? { lessonId, createdAt: { toDate: () => new Date() } }
-          : null)
-        .filter(Boolean);
-      const existing = [...document.querySelectorAll(".day-card.is-completed [data-week-day]")]
-        .map((button) => ({ lessonId: button.dataset.weekDay, createdAt: { toDate: () => new Date() } }));
-      renderDayCompletion([...existing, ...current]);
+      const button = document.querySelector(`.day-card [data-week-day="${lessonId}"]`);
+      const card = button?.closest(".day-card");
+      if (!button || !card) return;
+      card.classList.add("is-completed");
+      let statusBadge = card.querySelector(".day-status");
+      if (!statusBadge) {
+        statusBadge = document.createElement("span");
+        statusBadge.className = "day-status";
+        card.querySelector(".day")?.insertAdjacentElement("afterend", statusBadge);
+      }
+      statusBadge.textContent = "مكتمل ✓";
+      statusBadge.setAttribute("aria-label", "تم إكمال هذا اليوم");
+      button.textContent = /-day7$/.test(lessonId) || lessonId === "week1-day5" ? "إعادة الاختبار" : "إعادة الدرس";
     });
 
     // تحفظ المحاولة تحت ملف الطالبة المسجل دخولها فقط.
@@ -375,7 +380,7 @@ if (!isConfigured) {
               .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
             renderDayCompletion(attempts);
         const progress = summarizeProgress(attempts);
-            summary.textContent = `الدروس المكتملة: ${progress.completed} من 5 · المحاولات: ${attempts.length}`;
+            summary.textContent = `الدروس المكتملة: ${progress.completed} من 40 · المحاولات المحفوظة: ${attempts.length}`;
             const metrics = document.createElement("div");
             metrics.className = "parent-metrics";
             [
@@ -399,6 +404,21 @@ if (!isConfigured) {
               ? `الأوسمة: ${progress.badges.join(" · ")}`
               : "الأوسمة: ستظهر مع أول إنجاز.";
             card.append(heading, summary, metrics, badges);
+            const weeklyOverview = document.createElement("div");
+            weeklyOverview.className = "parent-weekly-overview";
+            const weeklyHeading = document.createElement("h4");
+            weeklyHeading.textContent = "ملخص الأسابيع";
+            weeklyOverview.append(weeklyHeading);
+            for (let week = 1; week <= 6; week++) {
+              const weekAttempts = progress.bestAttempts.filter(item => item.lessonId.startsWith(`week${week}-`));
+              const weekScore = weekAttempts.reduce((sum, item) => sum + item.score, 0);
+              const weekMax = weekAttempts.length * 3;
+              const weekLine = document.createElement("p");
+              const weekPercent = weekMax ? Math.round(weekScore / weekMax * 100) : 0;
+              weekLine.textContent = `الأسبوع ${week}: ${weekAttempts.length}/${week === 1 ? 5 : 7} أيام · ${weekScore}/${weekMax || 0} · ${weekPercent}%`;
+              weeklyOverview.append(weekLine);
+            }
+            card.append(weeklyOverview);
 
             if (attempts.length === 0) {
               const empty = document.createElement("p");
@@ -411,13 +431,7 @@ if (!isConfigured) {
               const detail = document.createElement("details");
               detail.className = "parent-attempt";
               const summaryLine = document.createElement("summary");
-              const dayLabels = {
-                "week1-day1": "الأحد: أكتشف الآحاد والعشرات",
-                "week1-day2": "الاثنين: أكون الأعداد",
-                "week1-day3": "الثلاثاء: أفكك الأعداد",
-                "week1-day4": "الأربعاء: أقرأ وأقارن الأعداد",
-                "week1-day5": "الخميس: اختبار الأسبوع"
-              };
+              const dayLabels = lessonTitles;
               summaryLine.textContent = dayLabels[attempt.lessonId] || "نشاط تعليمي";
               const dayScore = (attempt.answers || []).reduce((sum, answer, index) =>
                 sum + (answer === (correctAnswersByLesson[attempt.lessonId] || [])[index] ? 1 : 0), 0);
@@ -439,7 +453,7 @@ if (!isConfigured) {
               (attempt.answers || []).forEach((answer, index) => {
                 const item = document.createElement("li");
                 const entry = promptsAndChoices[index];
-                item.textContent = `${entry?.[0] || "السؤال"}: ${entry?.[1]?.[answer] ?? "إجابة غير معروفة"}`;
+                item.textContent = `${entry?.[0] || "الإجابة المختارة"}: ${entry?.[1]?.[answer] ?? `الخيار ${answer + 1}`}}`;
                 answerList.append(item);
               });
               detail.append(summaryLine, date, answerList);
@@ -474,6 +488,7 @@ if (!isConfigured) {
           collection(db, "students", user.uid, "attempts")
         );
         const attempts = attemptsSnapshot.docs.map((item) => item.data()).filter(isCurrentProgressAttempt);
+        renderDayCompletion(attempts);
         const progress = summarizeProgress(attempts);
         const completedLessons = progress.completed;
         const earnedStars = progress.totalScore;
