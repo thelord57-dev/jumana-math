@@ -164,6 +164,93 @@ function renderDayCompletion(attempts = []) {
   });
 }
 
+function getRiyadhDateKey(date) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Riyadh",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(date);
+}
+
+function renderDailySummary(attempts) {
+  const todayKey = getRiyadhDateKey(new Date());
+  const todayAttempts = attempts
+    .map((attempt) => ({ ...attempt, _date: attempt.createdAt?.toDate?.() }))
+    .filter((attempt) => attempt._date && getRiyadhDateKey(attempt._date) === todayKey)
+    .sort((a, b) => b._date - a._date);
+
+  const section = document.createElement("section");
+  section.className = "parent-daily-overview";
+  const heading = document.createElement("h4");
+  heading.textContent = "ملخص أداء اليوم";
+  section.append(heading);
+
+  const dateLine = document.createElement("p");
+  dateLine.className = "muted";
+  dateLine.textContent = new Date().toLocaleDateString("ar-SA", {
+    timeZone: "Asia/Riyadh",
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  });
+  section.append(dateLine);
+
+  if (!todayAttempts.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "لا توجد محاولة محفوظة لهذا اليوم حتى الآن. إذا أكملت جمانة الدرس وظهرت لها رسالة تعذّر الحفظ، فلن يظهر هنا إنجاز أو درجة.";
+    section.append(empty);
+    return section;
+  }
+
+  const latestByLesson = new Map();
+  for (const attempt of todayAttempts) {
+    if (!Object.hasOwn(correctAnswersByLesson, attempt.lessonId) ||
+        !Array.isArray(attempt.answers) || attempt.answers.length !== 3) continue;
+    if (!latestByLesson.has(attempt.lessonId)) latestByLesson.set(attempt.lessonId, attempt);
+  }
+
+  if (!latestByLesson.size) {
+    const note = document.createElement("p");
+    note.textContent = "توجد محاولة اليوم، لكن لا تتوفر بيانات كافية لحساب درجتها.";
+    section.append(note);
+    return section;
+  }
+
+  for (const [lessonId, attempt] of latestByLesson) {
+    const correct = correctAnswersByLesson[lessonId];
+    const score = attempt.answers.reduce((sum, answer, index) =>
+      sum + (answer === correct[index] ? 1 : 0), 0);
+    const percent = Math.round(score / 3 * 100);
+    const lesson = document.createElement("article");
+    lesson.className = "parent-daily-result";
+
+    const title = document.createElement("strong");
+    title.textContent = lessonTitles[lessonId] || "درس اليوم";
+    const grade = document.createElement("p");
+    grade.textContent = `الدرجة: ${score} من 3 · نسبة الإتقان: ${percent}%`;
+
+    const review = document.createElement("p");
+    const missed = attempt.answers
+      .map((answer, index) => answer === correct[index] ? null : index + 1)
+      .filter(Boolean);
+    review.textContent = missed.length
+      ? `أسئلة تحتاج مراجعة: ${missed.join("، ")}.`
+      : "أجابت عن أسئلة الاختبار الثلاثة إجابة صحيحة. أحسنت!";
+    const time = document.createElement("small");
+    time.textContent = `وقت الإنجاز: ${attempt._date.toLocaleTimeString("ar-SA", { timeZone: "Asia/Riyadh", hour: "2-digit", minute: "2-digit" })}`;
+    lesson.append(title, grade, review, time);
+    section.append(lesson);
+  }
+
+  const note = document.createElement("p");
+  note.className = "muted";
+  note.textContent = "الدرجة والنسبة مبنيتان على الاختبار الختامي المحفوظ (3 أسئلة)، ولا تمثلان جميع تدريبات الدرس.";
+  section.append(note);
+  return section;
+}
+
 function summarizeProgress(attempts) {
   // نحتسب أفضل نتيجة محفوظة لكل يوم، فلا تتضخم الدرجات بسبب إعادة النشاط.
   const bestByLesson = new Map();
@@ -428,6 +515,7 @@ if (!isConfigured) {
               weeklyOverview.append(weekLine);
             }
             card.append(weeklyOverview);
+            card.append(renderDailySummary(attempts));
 
             if (attempts.length === 0) {
               const empty = document.createElement("p");
