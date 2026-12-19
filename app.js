@@ -183,74 +183,126 @@ function renderDailySummary(attempts) {
   const section = document.createElement("section");
   section.className = "parent-daily-overview";
   const heading = document.createElement("h4");
-  heading.textContent = "ملخص أداء اليوم";
+  heading.textContent = "تقرير أداء اليوم الكامل";
   section.append(heading);
 
   const dateLine = document.createElement("p");
   dateLine.className = "muted";
   dateLine.textContent = new Date().toLocaleDateString("ar-SA", {
-    timeZone: "Asia/Riyadh",
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric"
+    timeZone: "Asia/Riyadh", weekday: "long", year: "numeric", month: "long", day: "numeric"
   });
   section.append(dateLine);
 
   if (!todayAttempts.length) {
     const empty = document.createElement("p");
-    empty.textContent = "لا توجد محاولة محفوظة لهذا اليوم حتى الآن. إذا أكملت جمانة الدرس وظهرت لها رسالة تعذّر الحفظ، فلن يظهر هنا إنجاز أو درجة.";
+    empty.textContent = "لا توجد محاولة محفوظة لهذا اليوم حتى الآن. إكمال النشاط دون نجاح الحفظ لا ينشئ تقريرًا.";
     section.append(empty);
     return section;
   }
 
   const latestByLesson = new Map();
   for (const attempt of todayAttempts) {
-    if (!Object.hasOwn(correctAnswersByLesson, attempt.lessonId) ||
-        !Array.isArray(attempt.answers) || attempt.answers.length !== 3) continue;
-    if (!latestByLesson.has(attempt.lessonId)) latestByLesson.set(attempt.lessonId, attempt);
-  }
-
-  if (!latestByLesson.size) {
-    const note = document.createElement("p");
-    note.textContent = "توجد محاولة اليوم، لكن لا تتوفر بيانات كافية لحساب درجتها.";
-    section.append(note);
-    return section;
+    if (Object.hasOwn(lessonTitles, attempt.lessonId) && !latestByLesson.has(attempt.lessonId)) {
+      latestByLesson.set(attempt.lessonId, attempt);
+    }
   }
 
   for (const [lessonId, attempt] of latestByLesson) {
-    const correct = correctAnswersByLesson[lessonId];
-    const score = attempt.answers.reduce((sum, answer, index) =>
-      sum + (answer === correct[index] ? 1 : 0), 0);
-    const percent = Math.round(score / 3 * 100);
     const lesson = document.createElement("article");
     lesson.className = "parent-daily-result";
-
     const title = document.createElement("strong");
     title.textContent = lessonTitles[lessonId] || "درس اليوم";
-    const grade = document.createElement("p");
-    grade.textContent = `الدرجة: ${score} من 3 · نسبة الإتقان: ${percent}%`;
+    lesson.append(title);
 
-    const review = document.createElement("p");
-    const missed = attempt.answers
-      .map((answer, index) => answer === correct[index] ? null : index + 1)
-      .filter(Boolean);
-    review.textContent = missed.length
-      ? `أسئلة تحتاج مراجعة: ${missed.join("، ")}.`
-      : "أجابت عن أسئلة الاختبار الثلاثة إجابة صحيحة. أحسنت!";
+    if (!Array.isArray(attempt.responses) || !attempt.responses.length) {
+      const legacy = document.createElement("p");
+      legacy.textContent = "هذه محاولة قديمة سُجل فيها الاختبار الختامي فقط؛ لم تكن تفاصيل إجابات المحطات تُحفظ وقتها، لذلك لا يمكن استرجاعها بأثر رجعي.";
+      lesson.append(legacy);
+      section.append(lesson);
+      continue;
+    }
+
+    const firstByQuestion = new Map();
+    const byStage = new Map();
+    for (const response of attempt.responses) {
+      const questionKey = `${response.stageIndex}:${response.questionIndex}`;
+      if (!firstByQuestion.has(questionKey)) firstByQuestion.set(questionKey, response);
+      const stageKey = String(response.stageIndex);
+      if (!byStage.has(stageKey)) byStage.set(stageKey, { name: response.stageName || "محطة", responses: [] });
+      byStage.get(stageKey).responses.push(response);
+    }
+
+    const firstAnswers = [...firstByQuestion.values()];
+    const correctCount = firstAnswers.filter(item => item.isCorrect).length;
+    const wrongCount = firstAnswers.length - correctCount;
+    const percent = firstAnswers.length ? Math.round(correctCount / firstAnswers.length * 100) : 0;
+    const metrics = document.createElement("p");
+    metrics.textContent = `حصيلة الدرس: ${correctCount} صحيحة من ${firstAnswers.length} سؤالًا · ${wrongCount} أخطاء في الإجابة الأولى · نسبة الإتقان الأولية ${percent}%`;
+    lesson.append(metrics);
+
+    const retryWins = attempt.responses.filter(item => item.attemptNumber > 1 && item.isCorrect).length;
+    if (retryWins) {
+      const retryNote = document.createElement("p");
+      retryNote.className = "muted";
+      retryNote.textContent = `نجحت في تصحيح ${retryWins} إجابة بعد المحاولة الأولى.`;
+      lesson.append(retryNote);
+    }
+
+    for (const stage of byStage.values()) {
+      const stageBlock = document.createElement("div");
+      stageBlock.className = "parent-stage-report";
+      const stageTitle = document.createElement("h5");
+      stageTitle.textContent = stage.name;
+      stageBlock.append(stageTitle);
+
+      const uniqueStageQuestions = new Map();
+      for (const response of stage.responses) {
+        const key = String(response.questionIndex);
+        if (!uniqueStageQuestions.has(key)) uniqueStageQuestions.set(key, []);
+        uniqueStageQuestions.get(key).push(response);
+      }
+      const stageFirst = [...uniqueStageQuestions.values()].map(items => items[0]);
+      const stageCorrect = stageFirst.filter(item => item.isCorrect).length;
+      const stagePercent = stageFirst.length ? Math.round(stageCorrect / stageFirst.length * 100) : 0;
+      const stageScore = document.createElement("p");
+      stageScore.textContent = `نتيجة المحطة: ${stageCorrect} من ${stageFirst.length} · ${stagePercent}%`;
+      stageBlock.append(stageScore);
+
+      for (const [questionNumber, questionResponses] of uniqueStageQuestions) {
+        const first = questionResponses[0];
+        const question = document.createElement("div");
+        question.className = "parent-question-detail";
+        const promptLine = document.createElement("p");
+        promptLine.textContent = `السؤال ${Number(questionNumber) + 1}: ${first.prompt}`;
+        question.append(promptLine);
+
+        questionResponses.forEach((response) => {
+          const answerLine = document.createElement("p");
+          const chosen = response.options?.[response.selectedIndex] ?? "إجابة غير محددة";
+          const correctAnswer = response.options?.[response.correctIndex] ?? "غير متاحة";
+          answerLine.textContent = response.isCorrect
+            ? `✓ ${response.attemptNumber === 1 ? "الإجابة الأولى" : "المحاولة " + response.attemptNumber}: ${chosen} — صحيحة`
+            : `✗ ${response.attemptNumber === 1 ? "الإجابة الأولى" : "المحاولة " + response.attemptNumber}: ${chosen} — غير صحيحة؛ الصحيح: ${correctAnswer}`;
+          answerLine.className = response.isCorrect ? "answer-correct" : "answer-wrong";
+          question.append(answerLine);
+        });
+        stageBlock.append(question);
+      }
+      lesson.append(stageBlock);
+    }
+
     const time = document.createElement("small");
-    time.textContent = `وقت الإنجاز: ${attempt._date.toLocaleTimeString("ar-SA", { timeZone: "Asia/Riyadh", hour: "2-digit", minute: "2-digit" })}`;
-    lesson.append(title, grade, review, time);
+    time.textContent = `وقت الحفظ: ${attempt._date.toLocaleTimeString("ar-SA", { timeZone: "Asia/Riyadh", hour: "2-digit", minute: "2-digit" })}`;
+    lesson.append(time);
     section.append(lesson);
   }
 
   const note = document.createElement("p");
   note.className = "muted";
-  note.textContent = "الدرجة والنسبة مبنيتان على الاختبار الختامي المحفوظ (3 أسئلة)، ولا تمثلان جميع تدريبات الدرس.";
+  note.textContent = "نسبة الإتقان محسوبة من أول إجابة لكل سؤال في جميع المحطات؛ وتُعرض المحاولات اللاحقة أيضًا لتوضيح ما صححته الطالبة. الأسئلة التي لم تصل إليها لا تدخل في النسبة.";
   section.append(note);
   return section;
 }
-
 function summarizeProgress(attempts) {
   // نحتسب أفضل نتيجة محفوظة لكل يوم، فلا تتضخم الدرجات بسبب إعادة النشاط.
   const bestByLesson = new Map();
@@ -328,13 +380,20 @@ if (!isConfigured) {
     });
 
     // تحفظ المحاولة تحت ملف الطالبة المسجل دخولها فقط.
-    window.saveJumanaLessonAttempt = async ({ lessonId, answers }) => {
+    window.saveJumanaLessonAttempt = async ({ lessonId, answers, responses }) => {
       const activeUser = auth.currentUser;
       if (!activeUser) throw new Error("يجب تسجيل الدخول أولًا.");
       if (!Object.hasOwn(correctAnswersByLesson, lessonId)) throw new Error("هذا اليوم غير منشور بعد.");
       if (!Array.isArray(answers) || answers.length !== 3 ||
           answers.some((answer) => !Number.isInteger(answer) || answer < 0 || answer > 2)) {
-        throw new Error("بيانات الإجابات غير مكتملة.");
+        throw new Error("بيانات الاختبار الختامي غير مكتملة.");
+      }
+      if (!Array.isArray(responses) || responses.length === 0 || responses.length > 150 ||
+          responses.some((item) => !Number.isInteger(item.stageIndex) ||
+            !Number.isInteger(item.questionIndex) || !Number.isInteger(item.selectedIndex) ||
+            !Number.isInteger(item.correctIndex) || typeof item.isCorrect !== "boolean" ||
+            !Array.isArray(item.options) || item.options.length !== 3)) {
+        throw new Error("تعذر تجهيز تفاصيل إجابات الدرس كاملة.");
       }
       const studentRef = doc(db, "students", activeUser.uid);
       const studentSnapshot = await getDoc(studentRef);
@@ -344,6 +403,7 @@ if (!isConfigured) {
         studentUid: activeUser.uid,
         lessonId,
         answers,
+        responses,
         createdAt: serverTimestamp()
       });
     };
