@@ -61,7 +61,7 @@ const correctAnswersByLesson = {
   "week2-day1": [1, 1, 2],
   "week2-day2": [1, 1, 2],
   "week2-day3": [1, 1, 0],
-  "week2-day4": [0, 1, 0],
+  "week2-day4": [0, 1, 1],
   "week2-day5": [1, 0, 2],
   "week2-day6": [1, 1, 1],
   "week2-day7": [1, 1, 1],
