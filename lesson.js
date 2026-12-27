@@ -1,3 +1,4 @@
+const dayPlans=[{
 id:"week1-day1",day:"الأحد",title:"أكتشف الآحاد والعشرات",goal:"أتعرف إلى الآحاد والعشرات وأفهم أن 10 آحاد تكوّن عشرة واحدة.",
  stages:[
  {name:"بوابة مدينة الأعداد",minutes:3,type:"intro",prompt:"وصلت جمانة إلى مدينة الأعداد! هل أنت مستعدة لاكتشاف سر العشرة؟",visual:'<div class="adventure-scene"><span class="scene-emoji">🏰</span><span class="scene-emoji">🗝️</span><span class="scene-emoji">🎁</span></div><p class="visual-caption">مهمتك: اكتشاف كيف تتحول 10 آحاد إلى عشرة واحدة.</p>'},
