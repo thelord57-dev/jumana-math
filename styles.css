@@ -168,3 +168,8 @@ footer small{color:#aa9eaa;font-size:.7rem}
 .pattern-row b,.symbol-row b{color:#bd7194;font-size:1.2rem}
 .estimate-scene{display:flex;flex-direction:column;align-items:center;gap:12px;padding:15px;color:#76516a;font-size:1.1rem}
 .estimate-scene b{padding:8px 14px;border-radius:12px;background:#fff0d8;color:#8b6b34;font-size:.9rem}
+
+
+/* توحيد شبكة أيام الأسابيع المضافة مع تصميم الأسابيع السابقة */
+.days-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+@media(max-width:760px){.days-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.days-grid .day-card:last-child{grid-column:1/-1}}
